@@ -30,7 +30,7 @@ export function HomePage() {
           </h1>
           <p className="mt-4 max-w-xl text-lg text-slate-600">
             Financify is a free app that helps you track your spending, split every paycheck with a
-            plan, and learn how to save along the way
+            plan, and learn how to save along the way.
           </p>
         </section>
 
