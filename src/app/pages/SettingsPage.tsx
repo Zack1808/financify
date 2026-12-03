@@ -1,9 +1,13 @@
 import { useTranslation } from 'react-i18next'
 
+import { supabase } from '../../lib/supabase'
+
 import { LanguageSelect } from '../../shared/LanguageSelect'
+import { useAuth } from '../auth/AuthProvider'
 
 export const SettingsPage = () => {
   const { t } = useTranslation()
+  const { session } = useAuth()
 
   return (
     <>
@@ -19,6 +23,19 @@ export const SettingsPage = () => {
           <dt className="font-medium">{t('settings.currency')}</dt>
           <dd className="text-slate-600"> EUR (€)</dd>
         </div>
+        {session && (
+          <div className="flex items-center justify-between p-4">
+            <dt className="truncate text-slate-600">{session.user.email}</dt>
+            <dd>
+              <button
+                onClick={() => void supabase?.auth.signOut()}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+              >
+                {t('auth.signOut')}
+              </button>
+            </dd>
+          </div>
+        )}
       </dl>
     </>
   )

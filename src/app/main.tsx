@@ -6,6 +6,9 @@ import '../index.css'
 import '../i18n'
 
 import { UpdatePrompt } from './components/UpdatePrompt'
+
+import { AuthProvider } from './auth/AuthProvider'
+
 import { router } from './router'
 
 const queryClient = new QueryClient({
@@ -15,8 +18,10 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <UpdatePrompt />
+      <AuthProvider>
+        <RouterProvider router={router} />
+        <UpdatePrompt />
+      </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
 )
