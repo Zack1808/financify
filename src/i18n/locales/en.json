@@ -3,7 +3,8 @@
     "appName": "Financify",
     "loading": "Loading…",
     "comingSoon": "Coming soon",
-    "language": "Language"
+    "language": "Language",
+    "retry": "Try again"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -53,7 +54,14 @@
   },
   "transactions": {
     "title": "Transactions",
-    "empty": "No transactions yet."
+    "empty": "No transactions in this month yet.",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "income": "Money in",
+    "spending": "Money out",
+    "net": "Left over",
+    "uncategorized": "No category",
+    "loadError": "Your transactions couldn't be loaded. Check your connection and try again."
   },
   "plan": {
     "title": "Plan",

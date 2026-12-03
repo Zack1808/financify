@@ -67,7 +67,7 @@ export type Database = {
           category_id: string | null
           amount_cents: number
           currency: string
-          occured_on: string
+          occurred_on: string
           note: string | null
           created_at: string
         }
@@ -77,7 +77,7 @@ export type Database = {
           category_id?: string | null
           amount_cents: number
           currency?: string
-          occured_on?: string
+          occurred_on?: string
           note?: string | null
           created_at?: string
         }
@@ -87,7 +87,7 @@ export type Database = {
           category_id?: string | null
           amount_cents?: number
           currency?: string
-          occured_on?: string
+          occurred_on?: string
           note?: string | null
           created_at?: string
         }

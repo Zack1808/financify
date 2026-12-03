@@ -3,7 +3,8 @@
     "appName": "Financify",
     "loading": "Učitavanje…",
     "comingSoon": "Uskoro",
-    "language": "Jezik"
+    "language": "Jezik",
+    "retry": "Pokušaj ponovno"
   },
   "nav": {
     "dashboard": "Pregled",
@@ -53,7 +54,14 @@
   },
   "transactions": {
     "title": "Transakcije",
-    "empty": "Još nema transakcija."
+    "empty": "Još nema transakcija u ovom mjesecu.",
+    "previousMonth": "Prethodni mjesec",
+    "nextMonth": "Sljedeći mjesec",
+    "income": "Prihodi",
+    "spending": "Rashodi",
+    "net": "Preostalo",
+    "uncategorized": "Bez kategorije",
+    "loadError": "Transakcije se nisu mogle učitati. Provjeri vezu i pokušaj ponovno."
   },
   "plan": {
     "title": "Plan",

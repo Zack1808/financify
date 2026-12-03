@@ -12,7 +12,7 @@ export type Transaction = TransactionRow & {
 export type TransactionInput = {
   amount_cents: Cents
   category_id: string | null
-  occured_on: ISODate
+  occurred_on: ISODate
   note: string | null
 }
 
@@ -31,9 +31,9 @@ export const useTransactions = (month: Month) => {
       const { data, error } = await requireSupabase()
         .from('transactions')
         .select(SELECT)
-        .gte('occured_on', from)
-        .lt('occured_on', to)
-        .order('occured_on', { ascending: false })
+        .gte('occurred_on', from)
+        .lt('occurred_on', to)
+        .order('occurred_on', { ascending: false })
         .order('created_at', { ascending: false })
 
       if (error) throw error

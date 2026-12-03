@@ -3,7 +3,8 @@
     "appName": "Financify",
     "loading": "Wird geladen…",
     "comingSoon": "Demnächst",
-    "language": "Sprache"
+    "language": "Sprache",
+    "retry": "Erneut versuchen"
   },
   "nav": {
     "dashboard": "Übersicht",
@@ -53,7 +54,14 @@
   },
   "transactions": {
     "title": "Buchungen",
-    "empty": "Noch keine Buchungen."
+    "empty": "In diesem Monat gibt es noch keine Buchungen.",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "income": "Einnahmen",
+    "spending": "Ausgaben",
+    "net": "Übrig",
+    "uncategorized": "Ohne Kategorie",
+    "loadError": "Deine Buchungen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
   },
   "plan": {
     "title": "Planen",
