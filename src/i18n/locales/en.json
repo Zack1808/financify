@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "Financify",
+    "loading": "Loading…",
+    "comingSoon": "Coming soon",
+    "language": "Language"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "transactions": "Transactions",
+    "plan": "Plan",
+    "learn": "Learn",
+    "settings": "Settings"
+  },
+  "home": {
+    "heroTitle": "Take control of your money",
+    "heroText": "Financify is a free app that helps you track your spending, split every paycheck with a plan, and learn how to save along the way.",
+    "openApp": "Open the app",
+    "featuresTitle": "What you can do",
+    "features": {
+      "track": {
+        "title": "Track spending",
+        "text": "Add expenses in seconds or import a CSV from your bank. No bank login needed."
+      },
+      "split": {
+        "title": "Split your paycheck",
+        "text": "Give every euro a job with the 50/30/20 rule or your own split."
+      },
+      "learn": {
+        "title": "Learn as you go",
+        "text": "Short lessons on budgeting, saving and debt, tied to your own numbers."
+      }
+    },
+    "installHint": "Open the app on your phone and choose “Add to Home Screen” to install it.",
+    "footer": "Free and open source."
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signUpTitle": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "toSignUp": "No account yet? Create one",
+    "toSignIn": "Already have an account? Sign in",
+    "checkEmail": "Check your email to confirm your account, then sign in.",
+    "signOut": "Sign out",
+    "notConfigured": "Supabase is not configured yet. Copy .env.example to .env.local and add your project URL and key."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "empty": "Your income, spending and goals will show up here."
+  },
+  "transactions": {
+    "title": "Transactions",
+    "empty": "No transactions yet."
+  },
+  "plan": {
+    "title": "Plan",
+    "empty": "Split your paycheck, set budgets and savings goals."
+  },
+  "learn": {
+    "title": "Learn",
+    "empty": "Short lessons on budgeting, saving and debt."
+  },
+  "settings": {
+    "title": "Settings",
+    "currency": "Currency"
+  },
+  "pwa": {
+    "updateAvailable": "A new version of Financify is available.",
+    "reload": "Update",
+    "offlineReady": "Financify is ready to work offline.",
+    "dismiss": "Dismiss"
+  }
+}
