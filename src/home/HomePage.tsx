@@ -23,6 +23,14 @@ export const HomePage = () => {
             {t('home.heroTitle')}
           </h1>
           <p className="mt-4 max-w-xl text-lg text-slate-600">{t('home.heroText')}</p>
+
+          <a
+            href="/app/"
+            className="mt-8 inline-flex rounded-xl bg-brand-700 px-6 py-3 font-semibold text-white shadow-sm hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          >
+            {t('home.openApp')}
+          </a>
+          <p className="mt-3 text-sm text-slate-500">{t('home.installHint')}</p>
         </section>
 
         <section className="bg-brand-50">
