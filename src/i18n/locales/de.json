@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "Financify",
+    "loading": "Wird geladen…",
+    "comingSoon": "Demnächst",
+    "language": "Sprache"
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "transactions": "Buchungen",
+    "plan": "Planen",
+    "learn": "Lernen",
+    "settings": "Einstellungen"
+  },
+  "home": {
+    "heroTitle": "Behalte dein Geld im Griff",
+    "heroText": "Financify ist eine kostenlose App, mit der du deine Ausgaben verfolgst, jedes Gehalt nach Plan aufteilst und nebenbei sparen lernst.",
+    "openApp": "App öffnen",
+    "featuresTitle": "Was du tun kannst",
+    "features": {
+      "track": {
+        "title": "Ausgaben verfolgen",
+        "text": "Ausgaben in Sekunden erfassen oder eine CSV-Datei deiner Bank importieren. Kein Bank-Login nötig."
+      },
+      "split": {
+        "title": "Gehalt aufteilen",
+        "text": "Gib jedem Euro eine Aufgabe, mit der 50/30/20-Regel oder deiner eigenen Aufteilung."
+      },
+      "learn": {
+        "title": "Nebenbei lernen",
+        "text": "Kurze Lektionen zu Budget, Sparen und Schulden, verknüpft mit deinen eigenen Zahlen."
+      }
+    },
+    "installHint": "Öffne die App auf deinem Handy und wähle „Zum Home-Bildschirm“, um sie zu installieren.",
+    "footer": "Kostenlos und Open Source."
+  },
+  "auth": {
+    "signInTitle": "Anmelden",
+    "signUpTitle": "Konto erstellen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "toSignUp": "Noch kein Konto? Jetzt erstellen",
+    "toSignIn": "Schon ein Konto? Anmelden",
+    "checkEmail": "Bestätige dein Konto über den Link in deiner E-Mail und melde dich dann an.",
+    "signOut": "Abmelden",
+    "notConfigured": "Supabase ist noch nicht eingerichtet. Kopiere .env.example nach .env.local und trage URL und Schlüssel deines Projekts ein."
+  },
+  "dashboard": {
+    "title": "Übersicht",
+    "empty": "Hier erscheinen deine Einnahmen, Ausgaben und Ziele."
+  },
+  "transactions": {
+    "title": "Buchungen",
+    "empty": "Noch keine Buchungen."
+  },
+  "plan": {
+    "title": "Planen",
+    "empty": "Gehalt aufteilen, Budgets und Sparziele festlegen."
+  },
+  "learn": {
+    "title": "Lernen",
+    "empty": "Kurze Lektionen zu Budget, Sparen und Schulden."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "currency": "Währung"
+  },
+  "pwa": {
+    "updateAvailable": "Eine neue Version von Financify ist verfügbar.",
+    "reload": "Aktualisieren",
+    "offlineReady": "Financify funktioniert jetzt auch offline.",
+    "dismiss": "Schließen"
+  }
+}

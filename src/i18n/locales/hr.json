@@ -1,0 +1,76 @@
+{
+  "common": {
+    "appName": "Financify",
+    "loading": "Učitavanje…",
+    "comingSoon": "Uskoro",
+    "language": "Jezik"
+  },
+  "nav": {
+    "dashboard": "Pregled",
+    "transactions": "Transakcije",
+    "plan": "Plan",
+    "learn": "Učenje",
+    "settings": "Postavke"
+  },
+  "home": {
+    "heroTitle": "Preuzmi kontrolu nad svojim novcem",
+    "heroText": "Financify je besplatna aplikacija koja ti pomaže pratiti potrošnju, rasporediti svaku plaću prema planu i usput naučiti štedjeti.",
+    "openApp": "Otvori aplikaciju",
+    "featuresTitle": "Što možeš raditi",
+    "features": {
+      "track": {
+        "title": "Prati potrošnju",
+        "text": "Unesi troškove u nekoliko sekundi ili uvezi CSV iz svoje banke. Prijava u banku nije potrebna."
+      },
+      "split": {
+        "title": "Rasporedi plaću",
+        "text": "Daj svakom euru zadatak pomoću pravila 50/30/20 ili vlastite raspodjele."
+      },
+      "learn": {
+        "title": "Uči usput",
+        "text": "Kratke lekcije o budžetu, štednji i dugovima, povezane s tvojim brojkama."
+      }
+    },
+    "installHint": "Otvori aplikaciju na mobitelu i odaberi „Dodaj na početni zaslon” da je instaliraš.",
+    "footer": "Besplatno i otvorenog koda."
+  },
+  "auth": {
+    "signInTitle": "Prijava",
+    "signUpTitle": "Izradi račun",
+    "email": "E-pošta",
+    "password": "Lozinka",
+    "signIn": "Prijavi se",
+    "signUp": "Izradi račun",
+    "toSignUp": "Nemaš račun? Izradi ga",
+    "toSignIn": "Već imaš račun? Prijavi se",
+    "checkEmail": "Provjeri e-poštu i potvrdi račun, a zatim se prijavi.",
+    "signOut": "Odjava",
+    "notConfigured": "Supabase još nije postavljen. Kopiraj .env.example u .env.local i dodaj URL i ključ projekta."
+  },
+  "dashboard": {
+    "title": "Pregled",
+    "empty": "Ovdje će se prikazati tvoji prihodi, potrošnja i ciljevi."
+  },
+  "transactions": {
+    "title": "Transakcije",
+    "empty": "Još nema transakcija."
+  },
+  "plan": {
+    "title": "Plan",
+    "empty": "Rasporedi plaću, postavi budžete i ciljeve štednje."
+  },
+  "learn": {
+    "title": "Učenje",
+    "empty": "Kratke lekcije o budžetu, štednji i dugovima."
+  },
+  "settings": {
+    "title": "Postavke",
+    "currency": "Valuta"
+  },
+  "pwa": {
+    "updateAvailable": "Dostupna je nova verzija aplikacije Financify.",
+    "reload": "Ažuriraj",
+    "offlineReady": "Financify je spreman za rad bez interneta.",
+    "dismiss": "Zatvori"
+  }
+}
