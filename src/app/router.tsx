@@ -5,17 +5,25 @@ import { LearnPage } from './pages/LearnPage'
 import { PlanPage } from './pages/PlanPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { TransactionsPage } from './pages/TransactionsPage'
+import { SignInPage } from './auth/SignInPage'
+import { RequireAuth } from './auth/RequireAuth'
 
 export const router = createBrowserRouter(
   [
+    { path: '/sign-in', element: <SignInPage /> },
     {
-      element: <AppLayout />,
+      element: <RequireAuth />,
       children: [
-        { index: true, element: <DashboardPage /> },
-        { path: 'transactions', element: <TransactionsPage /> },
-        { path: 'plan', element: <PlanPage /> },
-        { path: 'learn', element: <LearnPage /> },
-        { path: 'settings', element: <SettingsPage /> },
+        {
+          element: <AppLayout />,
+          children: [
+            { index: true, element: <DashboardPage /> },
+            { path: 'transactions', element: <TransactionsPage /> },
+            { path: 'plan', element: <PlanPage /> },
+            { path: 'learn', element: <LearnPage /> },
+            { path: 'settings', element: <SettingsPage /> },
+          ],
+        },
       ],
     },
   ],
