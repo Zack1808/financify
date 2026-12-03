@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router'
 import '../index.css'
 import '../i18n'
 
+import { UpdatePrompt } from './components/UpdatePrompt'
 import { router } from './router'
 
 const queryClient = new QueryClient({
@@ -15,6 +16,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
+      <UpdatePrompt />
     </QueryClientProvider>
   </StrictMode>,
 )
