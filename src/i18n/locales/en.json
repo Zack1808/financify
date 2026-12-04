@@ -104,5 +104,21 @@
     "reload": "Update",
     "offlineReady": "Financify is ready to work offline.",
     "dismiss": "Dismiss"
+  },
+  "categories": {
+    "defaults": {
+      "salary": "Salary",
+      "other_income": "Other income",
+      "housing": "Housing",
+      "groceries": "Groceries",
+      "utilities": "Utilities",
+      "transport": "Transport",
+      "eating_out": "Eating out",
+      "entertainment": "Entertainment",
+      "shopping": "Shopping",
+      "subscriptions": "Subscriptions",
+      "savings": "Savings",
+      "debt_payments": "Debt payments"
+    }
   }
 }

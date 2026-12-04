@@ -40,6 +40,7 @@ export type Database = {
           name: string
           kind: CategoryKind
           bucket: Bucket | null
+          system_key: string | null
           created_at: string
         }
         Insert: {
@@ -48,6 +49,7 @@ export type Database = {
           name: string
           kind: CategoryKind
           bucket?: Bucket | null
+          system_key?: string | null
           created_at?: string
         }
         Update: {
@@ -56,6 +58,7 @@ export type Database = {
           name?: string
           kind?: CategoryKind
           bucket?: Bucket | null
+          system_key?: string | null
           created_at?: string
         }
         Relationships: []

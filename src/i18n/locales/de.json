@@ -104,5 +104,21 @@
     "reload": "Aktualisieren",
     "offlineReady": "Financify funktioniert jetzt auch offline.",
     "dismiss": "Schließen"
+  },
+  "categories": {
+    "defaults": {
+      "salary": "Gehalt",
+      "other_income": "Sonstige Einnahmen",
+      "housing": "Wohnen",
+      "groceries": "Lebensmittel",
+      "utilities": "Nebenkosten",
+      "transport": "Mobilität",
+      "eating_out": "Auswärts essen",
+      "entertainment": "Freizeit",
+      "shopping": "Einkäufe",
+      "subscriptions": "Abos",
+      "savings": "Sparen",
+      "debt_payments": "Schuldentilgung"
+    }
   }
 }

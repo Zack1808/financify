@@ -6,7 +6,7 @@ import type { Cents } from '../../lib/money'
 import { requireSupabase } from '../../lib/supabase'
 
 export type Transaction = TransactionRow & {
-  category: Pick<Category, 'id' | 'name' | 'kind'> | null
+  category: Pick<Category, 'id' | 'name' | 'kind' | 'system_key'> | null
 }
 
 export type TransactionInput = {
@@ -21,7 +21,7 @@ export const transactionKeys = {
   month: (month: Month) => ['transactions', month] as const,
 }
 
-const SELECT = '*, category:categories(id, name, kind)'
+const SELECT = '*, category:categories(id, name, kind, system_key)'
 
 export const useTransactions = (month: Month) => {
   return useQuery({

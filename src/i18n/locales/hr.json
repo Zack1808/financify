@@ -104,5 +104,21 @@
     "reload": "Ažuriraj",
     "offlineReady": "Financify je spreman za rad bez interneta.",
     "dismiss": "Zatvori"
+  },
+  "categories": {
+    "defaults": {
+      "salary": "Plaća",
+      "other_income": "Ostali prihodi",
+      "housing": "Stanovanje",
+      "groceries": "Namirnice",
+      "utilities": "Režije",
+      "transport": "Prijevoz",
+      "eating_out": "Jelo vani",
+      "entertainment": "Zabava",
+      "shopping": "Kupovina",
+      "subscriptions": "Pretplate",
+      "savings": "Štednja",
+      "debt_payments": "Otplata duga"
+    }
   }
 }

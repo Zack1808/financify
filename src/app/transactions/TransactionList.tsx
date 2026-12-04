@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { formatDay } from '../../lib/dates'
 import { formatMoney } from '../../lib/money'
 
+import { categoryName } from '../categories/categoryName'
+
 import type { Transaction } from '../data/transactions'
 
 import { groupByDay } from './summary'
@@ -32,7 +34,7 @@ export const TransactionList = ({ transactions, onSelect }: Props) => {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">
-                      {tx.category?.name ?? t('transactions.uncategorized')}
+                      {tx.category ? categoryName(tx.category, t) : t('transactions.uncategorized')}
                     </p>
                     {tx.note && <p className="truncate text-sm text-slate-500">{tx.note}</p>}
                   </div>
