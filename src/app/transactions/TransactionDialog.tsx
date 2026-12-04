@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
@@ -6,7 +7,12 @@ import { useTranslation } from 'react-i18next'
 import type { ISODate } from '../../lib/dates'
 
 import { useCategories } from '../data/categories'
-import { useCreateTransaction, useUpdateTransaction, type Transaction } from '../data/transactions'
+import {
+  useCreateTransaction,
+  useUpdateTransaction,
+  useDeleteTransaction,
+  type Transaction,
+} from '../data/transactions'
 
 import {
   toInput,
@@ -31,8 +37,11 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
   const { data: categories = [] } = useCategories()
   const create = useCreateTransaction()
   const update = useUpdateTransaction()
+  const remove = useDeleteTransaction()
   const saving = create.isPending || update.isPending
   const saveFailed = create.isError || update.isError
+
+  const [confirmDelete, setConfirmDelete] = useState<boolean>(false)
 
   const {
     register,
@@ -65,6 +74,20 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
       // the error message is shown below the form; the dialog stays open to try again
     }
   })
+
+  const onDelete = async () => {
+    if (!transaction) return
+    if (!confirmDelete) {
+      setConfirmDelete(true)
+      return
+    }
+    try {
+      await remove.mutateAsync(transaction.id)
+      onClose()
+    } catch {
+      setConfirmDelete(false)
+    }
+  }
 
   const errorText = (key?: string) => key && t(`transactions.form.errors.${key}`)
   const label = 'block text-sm font-medium'
@@ -183,6 +206,12 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
           )}
         </label>
 
+        {remove.isError && (
+          <p role="alert" className="text-sm text-red-700">
+            {t('transactions.form.deleteError')}
+          </p>
+        )}
+
         {saveFailed && (
           <p role="alert" className="text-sm text-red-700">
             {t('transactions.form.saveError')}
@@ -205,6 +234,20 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
             {t('common.save')}
           </button>
         </div>
+
+        {transaction && (
+          <button
+            type="button"
+            onClick={() => void onDelete()}
+            onBlur={() => setConfirmDelete(false)}
+            disabled={saving}
+            className={`w-full rounded-xl py-2.5 text-sm font-semibold disabled:opacity-60 ${
+              confirmDelete ? 'bg-red-600 text-white' : 'text-red-700 hover:bg-red-50'
+            }`}
+          >
+            {confirmDelete ? t('transactions.form.confirmDelete') : t('transactions.form.delete')}
+          </button>
+        )}
       </form>
     </dialog>
   )

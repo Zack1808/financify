@@ -68,3 +68,14 @@ export const useUpdateTransaction = () => {
     onSuccess: invalidate,
   })
 }
+
+export const useDeleteTransaction = () => {
+  const invalidate = useInvalidteTransactions()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await requireSupabase().from('transactions').delete().eq('id', id)
+      if (error) throw error
+    },
+    onSuccess: invalidate,
+  })
+}

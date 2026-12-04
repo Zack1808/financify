@@ -81,7 +81,10 @@
         "amountInvalid": "Unesi iznos veći od 0, na primjer 12,50",
         "dateInvalid": "Odaberi datum",
         "noteTooLong": "Bilješka može imati najviše 200 znakova"
-      }
+      },
+      "delete": "Obriši",
+      "confirmDelete": "Dodirni ponovno za brisanje",
+      "deleteError": "Transakcija nije obrisana. Pokušaj ponovno."
     }
   },
   "plan": {

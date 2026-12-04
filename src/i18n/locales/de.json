@@ -81,7 +81,10 @@
         "amountInvalid": "Gib einen Betrag über 0 ein, zum Beispiel 12,50",
         "dateInvalid": "Wähle ein Datum",
         "noteTooLong": "Die Notiz darf höchstens 200 Zeichen haben"
-      }
+      },
+      "delete": "Löschen",
+      "confirmDelete": "Zum Löschen erneut tippen",
+      "deleteError": "Die Buchung konnte nicht gelöscht werden. Versuche es erneut."
     }
   },
   "plan": {

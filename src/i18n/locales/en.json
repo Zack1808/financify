@@ -81,7 +81,10 @@
         "amountInvalid": "Enter an amount above 0, for example 12.50",
         "dateInvalid": "Choose a date",
         "noteTooLong": "Keep the note under 200 characters"
-      }
+      },
+      "delete": "Delete",
+      "confirmDelete": "Tap again to delete",
+      "deleteError": "The transaction couldn't be deleted. Try again."
     }
   },
   "plan": {
