@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+
 import { LANGUAGES } from '../i18n'
 
 export const LanguageSelect = ({ className = '' }: { className?: string }) => {
@@ -8,7 +9,7 @@ export const LanguageSelect = ({ className = '' }: { className?: string }) => {
     <label className={`inline-flex items-center gap-2 text-sm ${className}`}>
       <span className="sr-only">{t('common.language')}</span>
       <select
-        name={i18n.resolvedLanguage}
+        value={i18n.resolvedLanguage}
         onChange={(e) => void i18n.changeLanguage(e.target.value)}
         className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
       >

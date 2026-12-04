@@ -4,7 +4,10 @@
     "loading": "Wird geladen…",
     "comingSoon": "Demnächst",
     "language": "Sprache",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "close": "Schließen"
   },
   "nav": {
     "dashboard": "Übersicht",
@@ -61,7 +64,25 @@
     "spending": "Ausgaben",
     "net": "Übrig",
     "uncategorized": "Ohne Kategorie",
-    "loadError": "Deine Buchungen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut."
+    "loadError": "Deine Buchungen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "add": "Hinzufügen",
+    "form": {
+      "addTitle": "Neue Buchung",
+      "editTitle": "Buchung bearbeiten",
+      "expense": "Ausgabe",
+      "income": "Einnahme",
+      "amount": "Betrag",
+      "category": "Kategorie",
+      "date": "Datum",
+      "note": "Notiz",
+      "notePlaceholder": "Optional, zum Beispiel wo oder was",
+      "saveError": "Die Buchung konnte nicht gespeichert werden. Versuche es erneut.",
+      "errors": {
+        "amountInvalid": "Gib einen Betrag über 0 ein, zum Beispiel 12,50",
+        "dateInvalid": "Wähle ein Datum",
+        "noteTooLong": "Die Notiz darf höchstens 200 Zeichen haben"
+      }
+    }
   },
   "plan": {
     "title": "Planen",

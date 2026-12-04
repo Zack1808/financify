@@ -1,14 +1,16 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
-import { currentMonth, type Month } from '../../lib/dates'
+import { currentMonth, monthOf, todayISO, type Month } from '../../lib/dates'
 
-import { useTransactions } from '../data/transactions'
+import { useTransactions, type Transaction } from '../data/transactions'
 
 import { MonthSwitcher } from '../transactions/MonthSwitcher'
 import { totals } from '../transactions/summary'
 import { TotalsBar } from '../transactions/TotalsBar'
 import { TransactionList } from '../transactions/TransactionList'
+import { TransactionDialog } from '../transactions/TransactionDialog'
 
 import { EmptyState } from '../components/EmptyState'
 
@@ -26,10 +28,22 @@ export const TransactionsPage = () => {
 
   const { data, isPending, isError, refetch } = useTransactions(month)
 
+  const [editing, setEditing] = useState<Transaction | 'new' | null>(null)
+  const today = todayISO()
+
+  const defaultDate = monthOf(today) === month ? today : `${month}-01`
+
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t('transactions.title')}</h1>
+        <button
+          type="button"
+          onClick={() => setEditing('new')}
+          className="rounded-xl bg-brand-700 px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-800"
+        >
+          + {t('transactions.add')}
+        </button>
       </div>
 
       <div className="mt-4 flex justify-center">
@@ -56,11 +70,19 @@ export const TransactionsPage = () => {
             {data.length === 0 ? (
               <EmptyState text={t('transactions.empty')} comingSoon={false} />
             ) : (
-              <TransactionList transactions={data} />
+              <TransactionList transactions={data} onSelect={setEditing} />
             )}
           </>
         )}
       </div>
+
+      {editing && (
+        <TransactionDialog
+          transaction={editing === 'new' ? null : editing}
+          defaultDate={defaultDate}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </>
   )
 }
