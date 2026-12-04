@@ -3,7 +3,11 @@
     "appName": "Financify",
     "loading": "Loading…",
     "comingSoon": "Coming soon",
-    "language": "Language"
+    "language": "Language",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -53,7 +57,35 @@
   },
   "transactions": {
     "title": "Transactions",
-    "empty": "No transactions yet."
+    "empty": "No transactions in this month yet.",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "income": "Money in",
+    "spending": "Money out",
+    "net": "Left over",
+    "uncategorized": "No category",
+    "loadError": "Your transactions couldn't be loaded. Check your connection and try again.",
+    "add": "Add",
+    "form": {
+      "addTitle": "New transaction",
+      "editTitle": "Edit transaction",
+      "expense": "Money out",
+      "income": "Money in",
+      "amount": "Amount",
+      "category": "Category",
+      "date": "Date",
+      "note": "Note",
+      "notePlaceholder": "Optional, for example where or what",
+      "saveError": "The transaction couldn't be saved. Try again.",
+      "errors": {
+        "amountInvalid": "Enter an amount above 0, for example 12.50",
+        "dateInvalid": "Choose a date",
+        "noteTooLong": "Keep the note under 200 characters"
+      },
+      "delete": "Delete",
+      "confirmDelete": "Tap again to delete",
+      "deleteError": "The transaction couldn't be deleted. Try again."
+    }
   },
   "plan": {
     "title": "Plan",

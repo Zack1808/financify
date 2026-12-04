@@ -24,3 +24,11 @@ export const splitByPercent = (total: Cents, percents: number[]): Cents[] => {
 
   return parts
 }
+
+export const parseAmount = (text: string): Cents | null => {
+  const clean = text.trim().replace(/\s/g, '')
+  if (!/^\d{1,9}([.,]\d{1,2})?$/.test(clean)) return null
+
+  const cents = toCents(clean)
+  return cents > 0 ? cents : null
+}

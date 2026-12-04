@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMoney, splitByPercent, toCents } from './money'
+import { formatMoney, splitByPercent, toCents, parseAmount } from './money'
 
 describe('toCents', () => {
   it('converts decimal strings, including comma decimals', () => {
@@ -29,5 +29,20 @@ describe('splitByPercent', () => {
 
   it('requires percentages to add up to 100', () => {
     expect(() => splitByPercent(1000, [50, 30])).toThrow()
+  })
+})
+
+describe('parseAmount', () => {
+  it('reads amounts with a dot or a comma', () => {
+    expect(parseAmount('12')).toBe(1200)
+    expect(parseAmount('12.5')).toBe(1250)
+    expect(parseAmount(' 12,50')).toBe(1250)
+    expect(parseAmount('0.01')).toBe(1)
+  })
+
+  it('rejects zero, negatives, extra decimals and text', () => {
+    for (const bad of ['', '0', '0,00', '-5', '1.234', '12.345', 'abc', '1e5']) {
+      expect(parseAmount(bad)).toBeNull()
+    }
   })
 })

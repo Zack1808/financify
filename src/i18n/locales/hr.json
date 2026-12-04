@@ -3,7 +3,11 @@
     "appName": "Financify",
     "loading": "Učitavanje…",
     "comingSoon": "Uskoro",
-    "language": "Jezik"
+    "language": "Jezik",
+    "retry": "Pokušaj ponovno",
+    "cancel": "Odustani",
+    "save": "Spremi",
+    "close": "Zatvori"
   },
   "nav": {
     "dashboard": "Pregled",
@@ -53,7 +57,35 @@
   },
   "transactions": {
     "title": "Transakcije",
-    "empty": "Još nema transakcija."
+    "empty": "Još nema transakcija u ovom mjesecu.",
+    "previousMonth": "Prethodni mjesec",
+    "nextMonth": "Sljedeći mjesec",
+    "income": "Prihodi",
+    "spending": "Rashodi",
+    "net": "Preostalo",
+    "uncategorized": "Bez kategorije",
+    "loadError": "Transakcije se nisu mogle učitati. Provjeri vezu i pokušaj ponovno.",
+    "add": "Dodaj",
+    "form": {
+      "addTitle": "Nova transakcija",
+      "editTitle": "Uredi transakciju",
+      "expense": "Rashod",
+      "income": "Prihod",
+      "amount": "Iznos",
+      "category": "Kategorija",
+      "date": "Datum",
+      "note": "Bilješka",
+      "notePlaceholder": "Neobavezno, na primjer gdje ili što",
+      "saveError": "Transakcija nije spremljena. Pokušaj ponovno.",
+      "errors": {
+        "amountInvalid": "Unesi iznos veći od 0, na primjer 12,50",
+        "dateInvalid": "Odaberi datum",
+        "noteTooLong": "Bilješka može imati najviše 200 znakova"
+      },
+      "delete": "Obriši",
+      "confirmDelete": "Dodirni ponovno za brisanje",
+      "deleteError": "Transakcija nije obrisana. Pokušaj ponovno."
+    }
   },
   "plan": {
     "title": "Plan",
