@@ -97,7 +97,9 @@
   },
   "settings": {
     "title": "Settings",
-    "currency": "Currency"
+    "currency": "Currency",
+    "categories": "Categories",
+    "categoriesHint": "Add, rename or remove categories"
   },
   "pwa": {
     "updateAvailable": "A new version of Financify is available.",
@@ -119,6 +121,17 @@
       "subscriptions": "Subscriptions",
       "savings": "Savings",
       "debt_payments": "Debt payments"
+    },
+    "title": "Categories",
+    "back": "Settings",
+    "expense": "Money out",
+    "income": "Money in",
+    "loadError": "Your categories couldn't be loaded. Check your connection and try again.",
+    "buckets": {
+      "needs": "Needs",
+      "wants": "Wants",
+      "savings": "Savings",
+      "debt": "Debt"
     }
   }
 }

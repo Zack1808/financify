@@ -97,7 +97,9 @@
   },
   "settings": {
     "title": "Postavke",
-    "currency": "Valuta"
+    "currency": "Valuta",
+    "categories": "Kategorije",
+    "categoriesHint": "Dodaj, preimenuj ili ukloni kategorije"
   },
   "pwa": {
     "updateAvailable": "Dostupna je nova verzija aplikacije Financify.",
@@ -119,6 +121,17 @@
       "subscriptions": "Pretplate",
       "savings": "Štednja",
       "debt_payments": "Otplata duga"
+    },
+    "title": "Kategorije",
+    "back": "Postavke",
+    "expense": "Rashodi",
+    "income": "Prihodi",
+    "loadError": "Kategorije se nisu mogle učitati. Provjeri vezu i pokušaj ponovno.",
+    "buckets": {
+      "needs": "Potrebe",
+      "wants": "Želje",
+      "savings": "Štednja",
+      "debt": "Dug"
     }
   }
 }

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 
 import { supabase } from '../../lib/supabase'
 
@@ -22,6 +23,23 @@ export const SettingsPage = () => {
         <div className="flex items-center justify-between p-4">
           <dt className="font-medium">{t('settings.currency')}</dt>
           <dd className="text-slate-600"> EUR (€)</dd>
+        </div>
+        <div>
+          <dt className="sr-only">{t('settings.categories')}</dt>
+          <dd>
+            <Link
+              to="/settings/categories"
+              className="flex items-center justify-between p-4 hover:bg-slate-50"
+            >
+              <span>
+                <span className="block font-medium">{t('settings.categories')}</span>
+                <span className="block text-sm text-slate-500">{t('settings.categoriesHint')}</span>
+              </span>
+              <span aria-hidden="true" className="text-slate-400">
+                ›
+              </span>
+            </Link>
+          </dd>
         </div>
         {session && (
           <div className="flex items-center justify-between p-4">

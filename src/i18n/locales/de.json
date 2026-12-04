@@ -97,7 +97,9 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "currency": "Währung"
+    "currency": "Währung",
+    "categories": "Kategorien",
+    "categoriesHint": "Kategorien hinzufügen, umbenennen oder entfernen"
   },
   "pwa": {
     "updateAvailable": "Eine neue Version von Financify ist verfügbar.",
@@ -119,6 +121,17 @@
       "subscriptions": "Abos",
       "savings": "Sparen",
       "debt_payments": "Schuldentilgung"
+    },
+    "title": "Kategorien",
+    "back": "Einstellungen",
+    "expense": "Ausgaben",
+    "income": "Einnahmen",
+    "loadError": "Deine Kategorien konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "buckets": {
+      "needs": "Bedarf",
+      "wants": "Wünsche",
+      "savings": "Sparen",
+      "debt": "Schulden"
     }
   }
 }
