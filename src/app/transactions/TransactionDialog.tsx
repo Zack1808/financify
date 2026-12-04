@@ -13,6 +13,7 @@ import {
   toFormValues,
   type TransactionFormValues,
   transactionFormSchema,
+  decimalSeparator,
 } from './transactionForm'
 
 type Props = {
@@ -22,7 +23,8 @@ type Props = {
 }
 
 export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
 
   const dialogRef = useRef<HTMLDialogElement>(null)
 
@@ -64,7 +66,7 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
     }
   })
 
-  const errorText = (key?: string) => key && t(`transaction.form.errors.${key}`)
+  const errorText = (key?: string) => key && t(`transactions.form.errors.${key}`)
   const label = 'block text-sm font-medium'
   const field =
     'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none aria-invalid:border-red-500'
@@ -119,7 +121,7 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
             <input
               inputMode="decimal"
               autoComplete="off"
-              placeholder="0.00"
+              placeholder={`0${decimalSeparator(locale)}00`}
               aria-invalid={Boolean(errors.amount)}
               {...register('amount')}
               className={`${field} pl-7 text-lg tabular-nums`}
@@ -134,14 +136,20 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
 
         <label className={label}>
           {t('transactions.form.category')}
-          <select {...register('category_id')} className={field}>
-            <option value="">{t('transactions.uncategorized')}</option>
-            {categoriesOfKind.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          {categories ? (
+            <select {...register('category_id')} className={field}>
+              <option value="">{t('transactions.uncategorized')}</option>
+              {categoriesOfKind.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <select {...register('category_id')} className={field}>
+              <option value="">{t('common.loading')}</option>
+            </select>
+          )}
         </label>
 
         <label className={label}>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { toFormValues, toInput, transactionFormSchema } from './transactionForm'
+import { decimalSeparator, toFormValues, toInput, transactionFormSchema } from './transactionForm'
 
 const valid = {
   kind: 'expense' as const,
@@ -22,7 +22,7 @@ describe('transaction form', () => {
 
   it('keeps income positive and stores empty fields as null', () => {
     expect(toInput({ ...valid, kind: 'income', category_id: '', note: ' ' })).toMatchObject({
-      amount: 1845,
+      amount_cents: 1845,
       category_id: null,
       note: null,
     })
@@ -52,5 +52,11 @@ describe('transaction form', () => {
       occurred_on: '2026-12-01',
       note: null,
     })
+  })
+
+  it('shows amounts with the decimal separator of the language', () => {
+    expect(decimalSeparator('en')).toBe('.')
+    expect(decimalSeparator('hr')).toBe(',')
+    expect(decimalSeparator('de')).toBe(',')
   })
 })
