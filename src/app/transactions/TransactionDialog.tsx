@@ -22,6 +22,8 @@ import {
   decimalSeparator,
 } from './transactionForm'
 
+import { categoryName, sortByName } from '../categories/categoryName'
+
 type Props = {
   transaction: Transaction | null
   defaultDate: ISODate
@@ -61,7 +63,11 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
   }, [])
 
   const kind = watch('kind')
-  const categoriesOfKind = categories.filter((c) => c.kind === kind)
+  const categoriesOfKind = sortByName(
+    (categories ?? []).filter((c) => c.kind === kind),
+    t,
+    locale,
+  )
 
   const onSubmit = handleSubmit(async (values) => {
     const input = toInput(values)
@@ -164,7 +170,7 @@ export const TransactionDialog = ({ transaction, defaultDate, onClose }: Props) 
               <option value="">{t('transactions.uncategorized')}</option>
               {categoriesOfKind.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name}
+                  {categoryName(c, t)}
                 </option>
               ))}
             </select>

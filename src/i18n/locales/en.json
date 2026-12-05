@@ -97,12 +97,61 @@
   },
   "settings": {
     "title": "Settings",
-    "currency": "Currency"
+    "currency": "Currency",
+    "categories": "Categories",
+    "categoriesHint": "Add, rename or remove categories"
   },
   "pwa": {
     "updateAvailable": "A new version of Financify is available.",
     "reload": "Update",
     "offlineReady": "Financify is ready to work offline.",
     "dismiss": "Dismiss"
+  },
+  "categories": {
+    "defaults": {
+      "salary": "Salary",
+      "other_income": "Other income",
+      "housing": "Housing",
+      "groceries": "Groceries",
+      "utilities": "Utilities",
+      "transport": "Transport",
+      "eating_out": "Eating out",
+      "entertainment": "Entertainment",
+      "shopping": "Shopping",
+      "subscriptions": "Subscriptions",
+      "savings": "Savings",
+      "debt_payments": "Debt payments"
+    },
+    "title": "Categories",
+    "back": "Settings",
+    "expense": "Money out",
+    "income": "Money in",
+    "loadError": "Your categories couldn't be loaded. Check your connection and try again.",
+    "buckets": {
+      "needs": "Needs",
+      "wants": "Wants",
+      "savings": "Savings",
+      "debt": "Debt"
+    },
+    "add": "Add",
+    "form": {
+      "addTitle": "New category",
+      "editTitle": "Edit category",
+      "name": "Name",
+      "type": "Type",
+      "bucket": "Paycheck bucket",
+      "bucketHint": "Used when you split your paycheck",
+      "noBucket": "None",
+      "saveError": "The category couldn't be saved. Try again.",
+      "errors": {
+        "nameRequired": "Enter a name",
+        "nameTooLong": "Keep the name under 50 characters",
+        "nameTaken": "You already have a category with this name"
+      },
+      "delete": "Delete category",
+      "confirmDelete": "Tap again to delete",
+      "deleteHint": "Its transactions are kept and will show as “No category”.",
+      "deleteError": "The category couldn't be deleted. Try again."
+    }
   }
 }

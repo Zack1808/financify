@@ -97,12 +97,61 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "currency": "Währung"
+    "currency": "Währung",
+    "categories": "Kategorien",
+    "categoriesHint": "Kategorien hinzufügen, umbenennen oder entfernen"
   },
   "pwa": {
     "updateAvailable": "Eine neue Version von Financify ist verfügbar.",
     "reload": "Aktualisieren",
     "offlineReady": "Financify funktioniert jetzt auch offline.",
     "dismiss": "Schließen"
+  },
+  "categories": {
+    "defaults": {
+      "salary": "Gehalt",
+      "other_income": "Sonstige Einnahmen",
+      "housing": "Wohnen",
+      "groceries": "Lebensmittel",
+      "utilities": "Nebenkosten",
+      "transport": "Mobilität",
+      "eating_out": "Auswärts essen",
+      "entertainment": "Freizeit",
+      "shopping": "Einkäufe",
+      "subscriptions": "Abos",
+      "savings": "Sparen",
+      "debt_payments": "Schuldentilgung"
+    },
+    "title": "Kategorien",
+    "back": "Einstellungen",
+    "expense": "Ausgaben",
+    "income": "Einnahmen",
+    "loadError": "Deine Kategorien konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "buckets": {
+      "needs": "Bedarf",
+      "wants": "Wünsche",
+      "savings": "Sparen",
+      "debt": "Schulden"
+    },
+    "add": "Hinzufügen",
+    "form": {
+      "addTitle": "Neue Kategorie",
+      "editTitle": "Kategorie bearbeiten",
+      "name": "Name",
+      "type": "Art",
+      "bucket": "Gehaltstopf",
+      "bucketHint": "Wird beim Aufteilen deines Gehalts verwendet",
+      "noBucket": "Keiner",
+      "saveError": "Die Kategorie konnte nicht gespeichert werden. Versuche es erneut.",
+      "errors": {
+        "nameRequired": "Gib einen Namen ein",
+        "nameTooLong": "Der Name darf höchstens 50 Zeichen haben",
+        "nameTaken": "Du hast schon eine Kategorie mit diesem Namen"
+      },
+      "delete": "Kategorie löschen",
+      "confirmDelete": "Zum Löschen erneut tippen",
+      "deleteHint": "Ihre Buchungen bleiben erhalten und erscheinen als „Ohne Kategorie“.",
+      "deleteError": "Die Kategorie konnte nicht gelöscht werden. Versuche es erneut."
+    }
   }
 }

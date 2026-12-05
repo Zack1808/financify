@@ -97,12 +97,61 @@
   },
   "settings": {
     "title": "Postavke",
-    "currency": "Valuta"
+    "currency": "Valuta",
+    "categories": "Kategorije",
+    "categoriesHint": "Dodaj, preimenuj ili ukloni kategorije"
   },
   "pwa": {
     "updateAvailable": "Dostupna je nova verzija aplikacije Financify.",
     "reload": "Ažuriraj",
     "offlineReady": "Financify je spreman za rad bez interneta.",
     "dismiss": "Zatvori"
+  },
+  "categories": {
+    "defaults": {
+      "salary": "Plaća",
+      "other_income": "Ostali prihodi",
+      "housing": "Stanovanje",
+      "groceries": "Namirnice",
+      "utilities": "Režije",
+      "transport": "Prijevoz",
+      "eating_out": "Jelo vani",
+      "entertainment": "Zabava",
+      "shopping": "Kupovina",
+      "subscriptions": "Pretplate",
+      "savings": "Štednja",
+      "debt_payments": "Otplata duga"
+    },
+    "title": "Kategorije",
+    "back": "Postavke",
+    "expense": "Rashodi",
+    "income": "Prihodi",
+    "loadError": "Kategorije se nisu mogle učitati. Provjeri vezu i pokušaj ponovno.",
+    "buckets": {
+      "needs": "Potrebe",
+      "wants": "Želje",
+      "savings": "Štednja",
+      "debt": "Dug"
+    },
+    "add": "Dodaj",
+    "form": {
+      "addTitle": "Nova kategorija",
+      "editTitle": "Uredi kategoriju",
+      "name": "Naziv",
+      "type": "Vrsta",
+      "bucket": "Dio plaće",
+      "bucketHint": "Koristi se kad rasporediš plaću",
+      "noBucket": "Nijedan",
+      "saveError": "Kategorija nije spremljena. Pokušaj ponovno.",
+      "errors": {
+        "nameRequired": "Unesi naziv",
+        "nameTooLong": "Naziv može imati najviše 50 znakova",
+        "nameTaken": "Već imaš kategoriju s tim nazivom"
+      },
+      "delete": "Obriši kategoriju",
+      "confirmDelete": "Dodirni ponovno za brisanje",
+      "deleteHint": "Njezine transakcije ostaju i prikazivat će se kao „Bez kategorije”.",
+      "deleteError": "Kategorija nije obrisana. Pokušaj ponovno."
+    }
   }
 }
