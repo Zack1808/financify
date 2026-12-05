@@ -147,7 +147,11 @@
         "nameRequired": "Gib einen Namen ein",
         "nameTooLong": "Der Name darf höchstens 50 Zeichen haben",
         "nameTaken": "Du hast schon eine Kategorie mit diesem Namen"
-      }
+      },
+      "delete": "Kategorie löschen",
+      "confirmDelete": "Zum Löschen erneut tippen",
+      "deleteHint": "Ihre Buchungen bleiben erhalten und erscheinen als „Ohne Kategorie“.",
+      "deleteError": "Die Kategorie konnte nicht gelöscht werden. Versuche es erneut."
     }
   }
 }

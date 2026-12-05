@@ -147,7 +147,11 @@
         "nameRequired": "Enter a name",
         "nameTooLong": "Keep the name under 50 characters",
         "nameTaken": "You already have a category with this name"
-      }
+      },
+      "delete": "Delete category",
+      "confirmDelete": "Tap again to delete",
+      "deleteHint": "Its transactions are kept and will show as “No category”.",
+      "deleteError": "The category couldn't be deleted. Try again."
     }
   }
 }

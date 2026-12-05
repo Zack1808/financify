@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef } from 'react'
 import { useForm } from 'react-hook-form'
@@ -5,7 +6,12 @@ import { useTranslation } from 'react-i18next'
 
 import type { Category } from '../../lib/database.types'
 
-import { CategoryNameTakenError, useCreateCategory, useUpdateCategory } from '../data/categories'
+import {
+  CategoryNameTakenError,
+  useCreateCategory,
+  useUpdateCategory,
+  useDeleteCategory,
+} from '../data/categories'
 
 import {
   BUCKETS,
@@ -28,7 +34,10 @@ export const CategoryDialog = ({ category, onClose }: Props) => {
 
   const create = useCreateCategory()
   const update = useUpdateCategory()
+  const remove = useDeleteCategory()
   const saving = create.isPending || update.isPending
+
+  const [confirmingDelete, setConfirmingDelete] = useState<boolean>(false)
 
   const {
     register,
@@ -58,6 +67,20 @@ export const CategoryDialog = ({ category, onClose }: Props) => {
       })
     }
   })
+
+  const onDelete = async () => {
+    if (!category) return
+    if (!confirmingDelete) {
+      setConfirmingDelete(true)
+      return
+    }
+    try {
+      await remove.mutateAsync(category.id)
+      onClose()
+    } catch {
+      setConfirmingDelete(false)
+    }
+  }
 
   const rootError = errors.root?.message
   const label = 'block text-sm font-medium'
@@ -160,6 +183,32 @@ export const CategoryDialog = ({ category, onClose }: Props) => {
             {t('common.save')}
           </button>
         </div>
+
+        {category && (
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => void onDelete()}
+              onBlur={() => setConfirmingDelete(false)}
+              disabled={saving}
+              className={`w-full rounded-xl py-2.5 text-sm font-semibold disabled:opacity-60 ${
+                confirmingDelete ? 'bg-red-600 text-white' : 'text-red-700 hover:bg-red-50'
+              }`}
+            >
+              {confirmingDelete ? t('categories.form.confirmDelete') : t('categories.form.delete')}
+            </button>
+            {confirmingDelete && (
+              <p className="text-center text-sm text-slate-600">
+                {t('categories.form.deleteHint')}
+              </p>
+            )}
+            {remove.isError && (
+              <p role="alert" className="text-center text-sm text-red-700">
+                {t('categories.form.deleteError')}
+              </p>
+            )}
+          </div>
+        )}
       </form>
     </dialog>
   )

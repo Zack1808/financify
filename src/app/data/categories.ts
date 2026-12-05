@@ -67,3 +67,14 @@ export const useUpdateCategory = () => {
     onSuccess: invalidate,
   })
 }
+
+export const useDeleteCategory = () => {
+  const invalidate = useInvalidateCategories()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await requireSupabase().from('categories').delete().eq('id', id)
+      if (error) throw error
+    },
+    onSuccess: invalidate,
+  })
+}

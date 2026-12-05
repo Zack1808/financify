@@ -147,7 +147,11 @@
         "nameRequired": "Unesi naziv",
         "nameTooLong": "Naziv može imati najviše 50 znakova",
         "nameTaken": "Već imaš kategoriju s tim nazivom"
-      }
+      },
+      "delete": "Obriši kategoriju",
+      "confirmDelete": "Dodirni ponovno za brisanje",
+      "deleteHint": "Njezine transakcije ostaju i prikazivat će se kao „Bez kategorije”.",
+      "deleteError": "Kategorija nije obrisana. Pokušaj ponovno."
     }
   }
 }
