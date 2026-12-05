@@ -132,6 +132,22 @@
       "wants": "Wünsche",
       "savings": "Sparen",
       "debt": "Schulden"
+    },
+    "add": "Hinzufügen",
+    "form": {
+      "addTitle": "Neue Kategorie",
+      "editTitle": "Kategorie bearbeiten",
+      "name": "Name",
+      "type": "Art",
+      "bucket": "Gehaltstopf",
+      "bucketHint": "Wird beim Aufteilen deines Gehalts verwendet",
+      "noBucket": "Keiner",
+      "saveError": "Die Kategorie konnte nicht gespeichert werden. Versuche es erneut.",
+      "errors": {
+        "nameRequired": "Gib einen Namen ein",
+        "nameTooLong": "Der Name darf höchstens 50 Zeichen haben",
+        "nameTaken": "Du hast schon eine Kategorie mit diesem Namen"
+      }
     }
   }
 }

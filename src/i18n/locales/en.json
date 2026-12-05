@@ -132,6 +132,22 @@
       "wants": "Wants",
       "savings": "Savings",
       "debt": "Debt"
+    },
+    "add": "Add",
+    "form": {
+      "addTitle": "New category",
+      "editTitle": "Edit category",
+      "name": "Name",
+      "type": "Type",
+      "bucket": "Paycheck bucket",
+      "bucketHint": "Used when you split your paycheck",
+      "noBucket": "None",
+      "saveError": "The category couldn't be saved. Try again.",
+      "errors": {
+        "nameRequired": "Enter a name",
+        "nameTooLong": "Keep the name under 50 characters",
+        "nameTaken": "You already have a category with this name"
+      }
     }
   }
 }

@@ -132,6 +132,22 @@
       "wants": "Želje",
       "savings": "Štednja",
       "debt": "Dug"
+    },
+    "add": "Dodaj",
+    "form": {
+      "addTitle": "Nova kategorija",
+      "editTitle": "Uredi kategoriju",
+      "name": "Naziv",
+      "type": "Vrsta",
+      "bucket": "Dio plaće",
+      "bucketHint": "Koristi se kad rasporediš plaću",
+      "noBucket": "Nijedan",
+      "saveError": "Kategorija nije spremljena. Pokušaj ponovno.",
+      "errors": {
+        "nameRequired": "Unesi naziv",
+        "nameTooLong": "Naziv može imati najviše 50 znakova",
+        "nameTaken": "Već imaš kategoriju s tim nazivom"
+      }
     }
   }
 }

@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 import type { Category, CategoryKind } from '../../lib/database.types'
+
+import { CategoryDialog } from '../categories/CategoryDialog'
 
 import { categoryName, sortByName } from '../categories/categoryName'
 
@@ -15,12 +18,23 @@ export const CategoryPage = () => {
 
   const { data, isPending, isError, refetch } = useCategories()
 
+  const [editing, setEditing] = useState<Category | 'new' | null>(null)
+
   return (
     <>
       <Link to="/settings" className="text-sm font-medium text-brand-700 hover:underline">
         ‹ {t('categories.back')}
       </Link>
-      <h1 className="mt-2 text-2xl font-bold">{t('categories.title')}</h1>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="mt-2 text-2xl font-bold">{t('categories.title')}</h1>
+        <button
+          type="button"
+          onClick={() => setEditing('new')}
+          className="rounded-xl bg-brand-700 px-4 py-2 font-semibold text-white shadow-sm hover:bg-brand-800"
+        >
+          + {t('categories.add')}
+        </button>
+      </div>
 
       {isPending ? (
         <p className="mt-6 text-slate-500">{t('common.loading')}</p>
@@ -45,27 +59,46 @@ export const CategoryPage = () => {
                 t,
                 locale,
               ).map((category) => (
-                <CategoryRow key={category.id} category={category} />
+                <CategoryRow key={category.id} category={category} onSelect={setEditing} />
               ))}
             </ul>
           </section>
         ))
       )}
+
+      {editing && (
+        <CategoryDialog
+          category={editing === 'new' ? null : editing}
+          onClose={() => setEditing(null)}
+        />
+      )}
     </>
   )
 }
 
-const CategoryRow = ({ category }: { category: Category }) => {
+const CategoryRow = ({
+  category,
+  onSelect,
+}: {
+  category: Category
+  onSelect: (category: Category) => void
+}) => {
   const { t } = useTranslation()
 
   return (
     <li className="flex items-center gap-3 px-4 py-3">
-      <span className="min-w-0 flex-1 truncate font-medium">{categoryName(category, t)}</span>
-      {category.bucket && (
-        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-          {t(`categories.buckets.${category.bucket}`)}
-        </span>
-      )}
+      <button
+        type="button"
+        onClick={() => onSelect(category)}
+        className="flex w-full itmes-center gap-3 px-4 py-3 text-left hover:bg-slate-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600"
+      >
+        <span className="min-w-0 flex-1 truncate font-medium">{categoryName(category, t)}</span>
+        {category.bucket && (
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+            {t(`categories.buckets.${category.bucket}`)}
+          </span>
+        )}
+      </button>
     </li>
   )
 }
