@@ -183,6 +183,15 @@
       "DMY": "Tag, Monat, Jahr (31.12.2026)",
       "MDY": "Monat, Tag, Jahr (12/31/2026)",
       "YMD": "Jahr, Monat, Tag (2026-12-31)"
-    }
+    },
+    "duplicates": "Schon in Financify, werden übersprungen: {{count}}",
+    "checking": "Wir prüfen, welche Buchungen du schon hast…",
+    "confirm": "Buchungen importieren ({{count}})",
+    "nothingNew": "Alles in dieser Datei ist schon in Financify.",
+    "categoryHint": "Importierte Buchungen haben noch keine Kategorie. Tippe auf eine Buchung, um eine festzulegen.",
+    "saveError": "Die Buchungen konnten nicht importiert werden. Nichts ist verloren; versuche es erneut.",
+    "done": "Importiert: {{count}}",
+    "viewTransactions": "Buchungen anzeigen",
+    "another": "Weitere Datei importieren"
   }
 }

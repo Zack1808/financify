@@ -183,6 +183,15 @@
       "DMY": "Day, month, year (31.12.2026)",
       "MDY": "Month, day, year (12/31/2026)",
       "YMD": "Year, month, day (2026-12-31)"
-    }
+    },
+    "duplicates": "Already in Financify, will be skipped: {{count}}",
+    "checking": "Checking for transactions you already have…",
+    "confirm": "Import transactions ({{count}})",
+    "nothingNew": "Everything in this file is already in Financify.",
+    "categoryHint": "Imported transactions have no category yet. You can set one by tapping a transaction.",
+    "saveError": "The transactions couldn't be imported. Nothing was lost; try again.",
+    "done": "Imported: {{count}}",
+    "viewTransactions": "View transactions",
+    "another": "Import another file"
   }
 }

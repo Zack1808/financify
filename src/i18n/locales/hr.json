@@ -183,6 +183,15 @@
       "DMY": "Dan, mjesec, godina (31.12.2026.)",
       "MDY": "Mjesec, dan, godina (12/31/2026)",
       "YMD": "Godina, mjesec, dan (2026-12-31)"
-    }
+    },
+    "duplicates": "Već su u Financifyju i bit će preskočene: {{count}}",
+    "checking": "Provjeravamo transakcije koje već imaš…",
+    "confirm": "Uvezi transakcije ({{count}})",
+    "nothingNew": "Sve iz ove datoteke već je u Financifyju.",
+    "categoryHint": "Uvezene transakcije još nemaju kategoriju. Možeš je postaviti dodirom na transakciju.",
+    "saveError": "Transakcije se nisu mogle uvesti. Ništa nije izgubljeno; pokušaj ponovno.",
+    "done": "Uvezeno: {{count}}",
+    "viewTransactions": "Prikaži transakcije",
+    "another": "Uvezi drugu datoteku"
   }
 }
