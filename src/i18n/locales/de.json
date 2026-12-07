@@ -161,8 +161,8 @@
     "intro": "Lade deine Umsätze auf der Website oder in der App deiner Bank als CSV-Datei herunter und wähle sie hier aus. Gespeichert wird erst, wenn du bestätigst.",
     "chooseFile": "CSV-Datei auswählen",
     "fileError": "Diese Datei konnte nicht gelesen werden. Prüfe, ob es ein CSV-Export deiner Bank ist.",
-    "columnsTitle": "Spalten prüfen",
-    "columnsHint": "Wir haben die Spalten erraten. Korrigiere, was nicht passt.",
+    "columnsTitle": "Spalten deiner Bank zuordnen",
+    "columnsHint": "Jede Bank baut ihre Datei anders auf. Sag Financify, in welcher Spalte deiner Datei die benötigten Angaben stehen. Wir haben schon geraten, meist musst du nur die Beispiele prüfen.",
     "hasHeader": "Die erste Zeile enthält Spaltennamen",
     "date": "Datum",
     "dateFormat": "Datumsformat",
@@ -192,6 +192,19 @@
     "saveError": "Die Buchungen konnten nicht importiert werden. Nichts ist verloren; versuche es erneut.",
     "done": "Importiert: {{count}}",
     "viewTransactions": "Buchungen anzeigen",
-    "another": "Weitere Datei importieren"
+    "another": "Weitere Datei importieren",
+    "fileRowTitle": "Die erste Zeile deiner Datei",
+    "hasHeaderHelp": "Entferne den Haken, wenn die erste Zeile schon eine Buchung ist.",
+    "dateHelp": "Der Tag, an dem das Geld bewegt wurde.",
+    "dateFormatHelp": "Wie deine Bank Datumsangaben schreibt. Prüfe, ob das Beispiel passt.",
+    "amountModeHelp": "Stehen bei deiner Bank alle Beträge in einer Spalte oder Ausgaben und Einnahmen in getrennten Spalten?",
+    "amountHelp": "Wie viel Geld bewegt wurde. Ausgaben sollten ein Minus haben.",
+    "moneyOutHelp": "Die Spalte für Geld, das dein Konto verlassen hat.",
+    "moneyInHelp": "Die Spalte für Geld, das eingegangen ist.",
+    "decimalHelp": "Welches Zeichen in deiner Datei die Cent trennt.",
+    "noteHelp": "Text, der sagt, wofür bezahlt wurde, z. B. der Name des Geschäfts. Optional.",
+    "example": "In deiner Datei: {{value}}",
+    "readsAs": "Financify liest das als: {{value}}",
+    "fieldUnreadable": "Financify kann das nicht lesen. Versuche eine andere Spalte oder ein anderes Format."
   }
 }

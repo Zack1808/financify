@@ -1,24 +1,19 @@
 import { useMemo, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-
 import { detectDelimiter, parseCsv } from '../../lib/csv'
 import { monthOf } from '../../lib/dates'
 import { formatMoney } from '../../lib/money'
-
 import { useImportTransactions, useSavedMovements } from '../data/transactions'
-
 import { ColumnMapping } from '../import/ColumnMapping'
-
 import { dateRange, splitDuplicates } from '../import/duplicate'
-
 import { applyMapping, guessMapping, readFileText, type Mapping } from '../import/mapping'
 
 type Loaded = { fileName: string; rows: string[][] }
 
 const PREVIEW_ROWS = 5
 
-const shortDate = (date: string, locale: string) => {
+function shortDate(date: string, locale: string) {
   const [y, m, d] = date.split('-').map(Number)
   return new Intl.DateTimeFormat(locale, {
     day: 'numeric',
@@ -28,27 +23,27 @@ const shortDate = (date: string, locale: string) => {
   }).format(Date.UTC(y, m - 1, d))
 }
 
-export const ImportPage = () => {
+export function ImportPage() {
   const { t, i18n } = useTranslation()
   const locale = i18n.resolvedLanguage ?? 'en'
 
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [mapping, setMapping] = useState<Mapping | null>(null)
-  const [fileError, setFileError] = useState<boolean>(false)
+  const [fileError, setFileError] = useState(false)
 
   const [done, setDone] = useState<{ count: number; month: string } | null>(null)
   const importTransactions = useImportTransactions()
 
-  const onFile = async (e: ChangeEvent<HTMLInputElement>) => {
+  async function onFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
-
     setFileError(false)
+    setDone(null)
+    importTransactions.reset()
     try {
       const text = await readFileText(file)
       const rows = parseCsv(text, detectDelimiter(text))
       if (rows.length < 2 || rows[0].length < 2) throw new Error('Not a CSV table')
-
       setLoaded({ fileName: file.name, rows })
       setMapping(guessMapping(rows))
     } catch {
@@ -67,10 +62,10 @@ export const ImportPage = () => {
   const saved = useSavedMovements(done ? null : range)
   const split = useMemo(
     () => (result && saved.data ? splitDuplicates(result.parsed, saved.data) : null),
-    [result, saved],
+    [result, saved.data],
   )
 
-  const onImport = async () => {
+  async function onImport() {
     if (!split?.fresh.length) return
     try {
       await importTransactions.mutateAsync(
@@ -87,7 +82,7 @@ export const ImportPage = () => {
         .at(-1)!
       setDone({ count: split.fresh.length, month: monthOf(latest) })
     } catch {
-      // The error is shown next to the button; the preview stays so the user can retry
+      // The error is shown next to the button; the preview stays so the user can retry.
     }
   }
 
@@ -148,7 +143,12 @@ export const ImportPage = () => {
 
           {loaded && mapping && result && (
             <>
-              <ColumnMapping header={loaded.rows[0]} mapping={mapping} onChange={setMapping} />
+              <ColumnMapping
+                header={loaded.rows[0]}
+                firstRow={loaded.rows[mapping.hasHeader ? 1 : 0] ?? []}
+                mapping={mapping}
+                onChange={setMapping}
+              />
 
               <section className="mt-8">
                 <h2 className="text-lg font-semibold">{t('import.previewTitle')}</h2>
@@ -165,7 +165,6 @@ export const ImportPage = () => {
                     })}
                   </p>
                 )}
-
                 <ul className="mt-3 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200">
                   {result.parsed.slice(0, PREVIEW_ROWS).map((row) => (
                     <li key={row.line} className="flex items-center gap-3 px-4 py-3">
@@ -174,7 +173,7 @@ export const ImportPage = () => {
                       </span>
                       <span className="min-w-0 flex-1 truncate">{row.note}</span>
                       <span
-                        className={`font semibold tabular-nums ${
+                        className={`font-semibold tabular-nums ${
                           row.amount_cents > 0 ? 'text-emerald-700' : 'text-slate-900'
                         }`}
                       >
@@ -209,6 +208,11 @@ export const ImportPage = () => {
                       >
                         {t('import.confirm', { count: split.fresh.length })}
                       </button>
+                      {importTransactions.isError && (
+                        <p role="alert" className="text-sm text-red-700">
+                          {t('import.saveError')}
+                        </p>
+                      )}
                     </>
                   ) : null}
                 </div>
