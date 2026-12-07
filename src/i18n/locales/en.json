@@ -153,5 +153,36 @@
       "deleteHint": "Its transactions are kept and will show as “No category”.",
       "deleteError": "The category couldn't be deleted. Try again."
     }
+  },
+  "import": {
+    "title": "Import from your bank",
+    "back": "Transactions",
+    "open": "Import",
+    "intro": "Download your transactions from your bank's website or app as a CSV file, then choose it here. Nothing is saved until you confirm.",
+    "chooseFile": "Choose a CSV file",
+    "fileError": "This file couldn't be read. Make sure it's a CSV export from your bank.",
+    "columnsTitle": "Check the columns",
+    "columnsHint": "We guessed which column is which. Fix anything that looks wrong.",
+    "hasHeader": "The first row has column names",
+    "date": "Date",
+    "dateFormat": "Date format",
+    "amountMode": "Amounts",
+    "single": "One column, minus for money out",
+    "split": "Separate columns for money out and in",
+    "amount": "Amount",
+    "moneyOut": "Money out",
+    "moneyIn": "Money in",
+    "decimal": "Decimal separator",
+    "note": "Description",
+    "none": "None",
+    "column": "Column {{n}}",
+    "previewTitle": "Preview",
+    "readable": "Transactions found: {{count}}",
+    "unreadable": "Skipped because they can't be read: line {{lines}}",
+    "formats": {
+      "DMY": "Day, month, year (31.12.2026)",
+      "MDY": "Month, day, year (12/31/2026)",
+      "YMD": "Year, month, day (2026-12-31)"
+    }
   }
 }

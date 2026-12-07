@@ -153,5 +153,36 @@
       "deleteHint": "Njezine transakcije ostaju i prikazivat će se kao „Bez kategorije”.",
       "deleteError": "Kategorija nije obrisana. Pokušaj ponovno."
     }
+  },
+  "import": {
+    "title": "Uvoz iz banke",
+    "back": "Transakcije",
+    "open": "Uvezi",
+    "intro": "Preuzmi transakcije s web stranice ili aplikacije svoje banke kao CSV datoteku i odaberi je ovdje. Ništa se ne sprema dok ne potvrdiš.",
+    "chooseFile": "Odaberi CSV datoteku",
+    "fileError": "Datoteka se ne može pročitati. Provjeri je li to CSV izvoz iz banke.",
+    "columnsTitle": "Provjeri stupce",
+    "columnsHint": "Pogodili smo koji je stupac koji. Ispravi ako nešto ne štima.",
+    "hasHeader": "Prvi red sadrži nazive stupaca",
+    "date": "Datum",
+    "dateFormat": "Oblik datuma",
+    "amountMode": "Iznosi",
+    "single": "Jedan stupac, minus za rashode",
+    "split": "Odvojeni stupci za rashode i prihode",
+    "amount": "Iznos",
+    "moneyOut": "Rashod",
+    "moneyIn": "Prihod",
+    "decimal": "Decimalni znak",
+    "note": "Opis",
+    "none": "Nijedan",
+    "column": "Stupac {{n}}",
+    "previewTitle": "Pregled",
+    "readable": "Pronađeno transakcija: {{count}}",
+    "unreadable": "Preskočeno jer se ne mogu pročitati: red {{lines}}",
+    "formats": {
+      "DMY": "Dan, mjesec, godina (31.12.2026.)",
+      "MDY": "Mjesec, dan, godina (12/31/2026)",
+      "YMD": "Godina, mjesec, dan (2026-12-31)"
+    }
   }
 }

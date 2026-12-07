@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router'
+import { useSearchParams, Link } from 'react-router'
 
 import { currentMonth, monthOf, todayISO, type Month } from '../../lib/dates'
 
@@ -37,6 +37,12 @@ export const TransactionsPage = () => {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{t('transactions.title')}</h1>
+        <Link
+          to="/transactions/import"
+          className="rounded-xl border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-50"
+        >
+          {t('import.open')}
+        </Link>
         <button
           type="button"
           onClick={() => setEditing('new')}

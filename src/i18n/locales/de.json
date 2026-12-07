@@ -153,5 +153,36 @@
       "deleteHint": "Ihre Buchungen bleiben erhalten und erscheinen als „Ohne Kategorie“.",
       "deleteError": "Die Kategorie konnte nicht gelöscht werden. Versuche es erneut."
     }
+  },
+  "import": {
+    "title": "Aus deiner Bank importieren",
+    "back": "Buchungen",
+    "open": "Importieren",
+    "intro": "Lade deine Umsätze auf der Website oder in der App deiner Bank als CSV-Datei herunter und wähle sie hier aus. Gespeichert wird erst, wenn du bestätigst.",
+    "chooseFile": "CSV-Datei auswählen",
+    "fileError": "Diese Datei konnte nicht gelesen werden. Prüfe, ob es ein CSV-Export deiner Bank ist.",
+    "columnsTitle": "Spalten prüfen",
+    "columnsHint": "Wir haben die Spalten erraten. Korrigiere, was nicht passt.",
+    "hasHeader": "Die erste Zeile enthält Spaltennamen",
+    "date": "Datum",
+    "dateFormat": "Datumsformat",
+    "amountMode": "Beträge",
+    "single": "Eine Spalte, Minus für Ausgaben",
+    "split": "Getrennte Spalten für Ausgaben und Einnahmen",
+    "amount": "Betrag",
+    "moneyOut": "Ausgabe",
+    "moneyIn": "Einnahme",
+    "decimal": "Dezimaltrennzeichen",
+    "note": "Beschreibung",
+    "none": "Keine",
+    "column": "Spalte {{n}}",
+    "previewTitle": "Vorschau",
+    "readable": "Gefundene Buchungen: {{count}}",
+    "unreadable": "Übersprungen, weil nicht lesbar: Zeile {{lines}}",
+    "formats": {
+      "DMY": "Tag, Monat, Jahr (31.12.2026)",
+      "MDY": "Monat, Tag, Jahr (12/31/2026)",
+      "YMD": "Jahr, Monat, Tag (2026-12-31)"
+    }
   }
 }
