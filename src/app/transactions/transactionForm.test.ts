@@ -43,6 +43,7 @@ describe('transaction form', () => {
       currency: 'EUR',
       occurred_on: '2026-12-01',
       note: null,
+      recurring_id: null,
       created_at: '',
       category: null,
     }

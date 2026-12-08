@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet } from 'react-router'
+import { useAddDueRecurringOnOpen } from '../data/recurring'
 
 const NAV = [
   { to: '/', key: 'nav.dashboard', icon: 'M3 12l9-9 9 9M5 10v10h14V10' },
@@ -9,14 +10,14 @@ const NAV = [
   { to: '/settings', key: 'nav.settings', icon: 'M12 8a4 4 0 100 8 4 4 0 000-8z' },
 ] as const
 
-const Icon = ({ d }: { d: string }) => {
+function Icon({ d }: { d: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       className="size-5"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth="2"
       aria-hidden="true"
     >
       <path d={d} strokeLinecap="round" strokeLinejoin="round" />
@@ -24,10 +25,13 @@ const Icon = ({ d }: { d: string }) => {
   )
 }
 
-export const AppLayout = () => {
+export function AppLayout() {
   const { t } = useTranslation()
+  useAddDueRecurringOnOpen()
   const link = ({ isActive }: { isActive: boolean }) =>
-    `flex flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium md:flex-row md:gap-3 md:text-sm ${isActive ? 'text-brand-700 md:bg-brand-50' : 'text-slate-500 hover:text-slate-900'}`
+    `flex flex-col items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium md:flex-row md:gap-3 md:text-sm ${
+      isActive ? 'text-brand-700 md:bg-brand-50' : 'text-slate-500 hover:text-slate-900'
+    }`
 
   return (
     <div className="min-h-dvh md:flex">
