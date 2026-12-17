@@ -13,12 +13,14 @@ npm run dev
 
 ## Scripts
 
-| Script            | What it does                        |
-| ----------------- | ----------------------------------- |
-| `npm run dev`     | Start the Vite dev server           |
-| `npm run build`   | Type-check and build for production |
-| `npm run preview` | Serve the production build locally  |
-| `npm run lint`    | Lint the project with ESLint        |
+| Script            | What it does                           |
+| ----------------- | -------------------------------------- |
+| `npm run dev`     | Start the Vite dev server              |
+| `npm start`       | Start the Vite dev server on port 3000 |
+| `npm run build`   | Type-check and build for production    |
+| `npm run preview` | Serve the production build locally     |
+| `npm run lint`    | Lint the project with ESLint           |
+| `npm run format`  | Format all files with Prettier         |
 
 ## Licence
 
