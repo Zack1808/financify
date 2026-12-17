@@ -1,25 +1,51 @@
-# Financify
+# Source layout and import rules
 
-A free, manual-first web app that helps you track your finances and learn
-financial responsibility. Built with React, TypeScript and Supabase.
+Code is organised by feature. Everything about budgets lives in
+`features/budgets`; only truly shared pieces live in `components`, `hooks` and
+`lib`. Tests sit next to the code they test.
 
-## Getting started
+| Folder        | What goes here                                                     |
+| ------------- | ------------------------------------------------------------------ |
+| `entries/`    | The two Vite entry points: `marketing/main.tsx` and `app/main.tsx` |
+| `marketing/`  | Marketing-only pages and sections (outside the PWA)                |
+| `app/`        | PWA shell wiring: providers, router, layouts, PWA prompts          |
+| `features/`   | One folder per feature, each with its own `index.ts`               |
+| `components/` | Shared UI: the design system, layout, feedback and charts          |
+| `hooks/`      | Shared React hooks                                                 |
+| `lib/`        | Framework-free helpers: Supabase client, money, dates, i18n        |
+| `config/`     | Validated environment variables and app constants                  |
+| `content/`    | Markdown lessons per language                                      |
+| `locales/`    | UI translations per language                                       |
+| `styles/`     | Tailwind import and design tokens                                  |
+| `types/`      | Generated database types                                           |
+| `test/`       | Test setup, render helpers, mocks and factories                    |
 
-```sh
-npm install
-cp .env.example .env   # then fill in your Supabase URL and publishable key
-npm run dev
-```
+## Import rules
 
-## Scripts
+Code flows one way: shared building blocks, then features, then the app and
+marketing shells, then the entry points. ESLint (`boundaries/dependencies`)
+fails the lint when a rule is broken.
 
-| Script            | What it does                        |
-| ----------------- | ----------------------------------- |
-| `npm run dev`     | Start the Vite dev server           |
-| `npm run build`   | Type-check and build for production |
-| `npm run preview` | Serve the production build locally  |
-| `npm run lint`    | Lint the project with ESLint        |
+| From          | May import                                                                  |
+| ------------- | --------------------------------------------------------------------------- |
+| `entries/`    | `app`, `marketing` and all shared folders                                   |
+| `app/`        | features (through their `index.ts` only) and all shared folders             |
+| `features/x`  | its own files, other features through their `index.ts` only, shared folders |
+| `marketing/`  | shared folders                                                              |
+| `components/` | `components`, `hooks`, `lib`, `config`, static folders                      |
+| `hooks/`      | `hooks`, `lib`, `config`, static folders                                    |
+| `lib/`        | `lib`, `config`, static folders                                             |
+| `config/`     | `config`, static folders                                                    |
+| `test/`       | anything                                                                    |
 
-## Licence
+Static folders are `styles`, `locales`, `content` and `types`. Test files
+(`*.test.ts(x)`) may also import from `test/`.
 
-MIT, see [LICENSE](LICENSE).
+## Conventions
+
+- Import across folders with the `@/` alias (`@/lib/money`), and inside a
+  feature with relative paths.
+- Write components and functions as arrow functions:
+  `export const Button = (props: ButtonProps) => { ... }`.
+- Folders in kebab-case, components and their files in PascalCase, hooks
+  start with `use`, tests end in `.test.ts(x)`.
