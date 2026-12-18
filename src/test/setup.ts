@@ -1,7 +1,19 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterAll, afterEach, beforeAll } from 'vitest'
+import { server } from './msw/server'
+import { supabaseDb } from './msw/supabase'
+
+beforeAll(() => {
+  server.listen({ onUnhandledFrame: 'error' })
+})
 
 afterEach(() => {
   cleanup()
+  server.resetHandlers()
+  supabaseDb.reset()
+})
+
+afterAll(() => {
+  server.close()
 })
