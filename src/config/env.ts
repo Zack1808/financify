@@ -17,12 +17,12 @@ export const parseEnv = (raw: Record<string, unknown>): Env => {
   const result = envSchema.safeParse(raw)
 
   if (!result.success) {
-    const problems = result.error.issues.map(
-      (issue) => `- ${issue.path.join('.')}: ${issue.message}`,
-    )
+    const problems = result.error.issues
+      .map((issue) => `- ${issue.path.join('.')}: ${issue.message}`)
+      .join('\n')
 
     throw new Error(
-      `Invalid environment variables: \n${problems}\nCopy .env.example to .env and fill in the values.`,
+      `Invalid environment variables:\n${problems}\nCopy .env.example to .env and fill in the values.`,
     )
   }
 
