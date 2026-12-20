@@ -34,6 +34,8 @@ The first time you run the end-to-end tests, install the browser with
 Every pull request and every push to `main` and `develop` runs lint, type check, unit tests
 with coverage and the production build (`.github/workflows/ci.yml`). When Netlify finishes a deploy, the Playwright and accessibility tests run against it (`.github/workflows/e2e.yml`). To run them locally against any URL, set `PLAYWRIGHT_BASE_URL`
 
+`main` is protected: changes arrive only through pull requests with passing checks. The one-time GitHub setup is in [docs/branch-protection.md](docs/branch-protection.md).
+
 ## Deployment
 
 Netlify builds the site from `netlify.toml` and publishes a deploy preview for
