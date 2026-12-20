@@ -8,6 +8,7 @@
     "start": "vite --port 3000",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "typecheck": "tsc -b",
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -66,5 +67,8 @@
       "prettier --write"
     ],
     "*.{json,md,css,html,yml,yaml}": "prettier --write"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

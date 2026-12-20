@@ -22,11 +22,17 @@ The first time you run the end-to-end tests, install the browser with
 | `npm run build`         | Type-check and build for production                        |
 | `npm run preview`       | Serve the production build locally                         |
 | `npm run lint`          | Lint the project with ESLint                               |
+| `npm run typecheck`     | Type-check the whole project                               |
 | `npm run format`        | Format all files with Prettier                             |
 | `npm test`              | Run the unit tests once with Vitest                        |
 | `npm run test:watch`    | Run the unit tests in watch mode                           |
 | `npm run test:e2e`      | Run the end-to-end and accessibility tests with Playwright |
 | `npm run test:coverage` | Run the unit tests with a coverage report                  |
+
+## Continuous integration
+
+Every pull request and every push to `main` runs lint, type check, unit tests
+with coverage and the production build (`.github/workflows/ci.yml`).
 
 # Source layout and import rules
 
