@@ -31,8 +31,8 @@ The first time you run the end-to-end tests, install the browser with
 
 ## Continuous integration
 
-Every pull request and every push to `main` runs lint, type check, unit tests
-with coverage and the production build (`.github/workflows/ci.yml`).
+Every pull request and every push to `main` and `develop` runs lint, type check, unit tests
+with coverage and the production build (`.github/workflows/ci.yml`). When Netlify finishes a deploy, the Playwright and accessibility tests run against it (`.github/workflows/e2e.yml`). To run them locally against any URL, set `PLAYWRIGHT_BASE_URL`
 
 ## Deployment
 
