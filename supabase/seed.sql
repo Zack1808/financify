@@ -1,0 +1,2 @@
+-- Runs after the migrations on every `npm run db:reset`, for local development
+-- only. Default categories and demo data are added here as their tables land.
