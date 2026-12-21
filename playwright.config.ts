@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const port = 4173
-const baseURL = `http://localhost:${String(port)}`
+
+const externalBaseUrl = process.env.PLAYWRIGHT_BASE_URL
+const baseURL = externalBaseUrl ?? `http://localhost:${String(port)}`
+
 const isCi = Boolean(process.env.CI)
 
 // https://playwright.dev/docs/test-configuration
@@ -21,10 +24,14 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   // End-to-end tests run against the production build, served by vite preview.
-  webServer: {
-    command: `npm run build && npm run preview -- --port ${String(port)} --strictPort`,
-    url: baseURL,
-    reuseExistingServer: !isCi,
-    timeout: 120_000,
-  },
+  ...(externalBaseUrl
+    ? {}
+    : {
+        webServer: {
+          command: `npm run build && npm run preview -- --port ${String(port)} --strictPort`,
+          url: baseURL,
+          reuseExistingServer: !isCi,
+          timeout: 120_000,
+        },
+      }),
 })

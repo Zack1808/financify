@@ -1,0 +1,66 @@
+# Branch protection checklist
+
+`main` only changes through pull requests whose checks pass. Github does not
+read this from the repo, so set it up once by hand in the repository settings,
+and come back to step 4 whenever a new workflow lands
+
+## 1. Merge settings
+
+Settings > General > Pull Requests:
+
+- [ ] Allow squash merging only (untick merge commits and rebase merging)
+- [ ] Default commit message: pull request title
+- [ ] Automatically delete head branches
+
+## 2. Create a ruleset for `main`
+
+Settings > Rules > Rulesets > New ruleset > New branch ruleset:
+
+- [ ] Name: `main`
+- [ ] Enforcement status: Active
+- [ ] Bypass list: empty
+- [ ] Target branches: Add target > Include default branch
+
+## 3. Rules to turn on
+
+- [ ] Restrict deletions
+- [ ] Block force pushes
+- [ ] Require linear history
+- [ ] Require a pull request before merging
+  - Required approvals: 0
+  - [ ] Require conversation resolution before merging
+- [ ] Require status checks to pass
+  - [ ] Require branches to be up to date before merging
+  - Add the checks from step 4
+
+## 4. Required status checks
+
+A check can only be picked once its workflow has run at least once, and a
+required check that never runs blocks every merge. Add each one when its step
+is merged, not before.
+
+| Check name                   | Workflow           | Plan step | Add |
+| ---------------------------- | ------------------ | --------- | --- |
+| Lint                         | `ci.yml`           | 15        | [ ] |
+| Type check                   | `ci.yml`           | 15        | [ ] |
+| Unit tests                   | `ci.yml`           | 15        | [ ] |
+| Build                        | `ci.yml`           | 15        | [ ] |
+| End-to-end                   | `e2e.yml`          | 17        | [ ] |
+| Database                     | `db.yml`           | 24        | [ ] |
+| Security (CodeQL, npm audit) | security workflows | 39        | [ ] |
+| Lighthouse                   | Lighthouse budget  | 82        | [ ] |
+
+`End-to-end` runs after Netlify finishes the deploy preview, so it appears on
+the pull request a few minutes after the other checks.
+
+## 5. Repository security
+
+Settings > Advanced Security (Code security on some accounts):
+
+- [ ] Dependabot alerts and Dependabot security updates on
+- [ ] Secret scanning and push protection on
+
+## Check that it works
+
+- [ ] `git push origin main` from your machine is rejected
+- [ ] A pull request with a failing check cannot be merged

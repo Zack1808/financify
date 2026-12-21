@@ -22,63 +22,25 @@ The first time you run the end-to-end tests, install the browser with
 | `npm run build`         | Type-check and build for production                        |
 | `npm run preview`       | Serve the production build locally                         |
 | `npm run lint`          | Lint the project with ESLint                               |
+| `npm run typecheck`     | Type-check the whole project                               |
 | `npm run format`        | Format all files with Prettier                             |
 | `npm test`              | Run the unit tests once with Vitest                        |
 | `npm run test:watch`    | Run the unit tests in watch mode                           |
 | `npm run test:e2e`      | Run the end-to-end and accessibility tests with Playwright |
 | `npm run test:coverage` | Run the unit tests with a coverage report                  |
 
-# Source layout and import rules
+## Continuous integration
 
-Code is organised by feature. Everything about budgets lives in
-`features/budgets`; only truly shared pieces live in `components`, `hooks` and
-`lib`. Tests sit next to the code they test.
+Every pull request and every push to `main` and `develop` runs lint, type check, unit tests
+with coverage and the production build (`.github/workflows/ci.yml`). When Netlify finishes a deploy, the Playwright and accessibility tests run against it (`.github/workflows/e2e.yml`). To run them locally against any URL, set `PLAYWRIGHT_BASE_URL`
 
-| Folder        | What goes here                                                     |
-| ------------- | ------------------------------------------------------------------ |
-| `entries/`    | The two Vite entry points: `marketing/main.tsx` and `app/main.tsx` |
-| `marketing/`  | Marketing-only pages and sections (outside the PWA)                |
-| `app/`        | PWA shell wiring: providers, router, layouts, PWA prompts          |
-| `features/`   | One folder per feature, each with its own `index.ts`               |
-| `components/` | Shared UI: the design system, layout, feedback and charts          |
-| `hooks/`      | Shared React hooks                                                 |
-| `lib/`        | Framework-free helpers: Supabase client, money, dates, i18n        |
-| `config/`     | Validated environment variables and app constants                  |
-| `content/`    | Markdown lessons per language                                      |
-| `locales/`    | UI translations per language                                       |
-| `styles/`     | Tailwind import and design tokens                                  |
-| `types/`      | Generated database types                                           |
-| `test/`       | Test setup, render helpers, mocks and factories                    |
+`main` is protected: changes arrive only through pull requests with passing checks. The one-time GitHub setup is in [docs/branch-protection.md](docs/branch-protection.md).
 
-## Import rules
+## Deployment
 
-Code flows one way: shared building blocks, then features, then the app and
-marketing shells, then the entry points. ESLint (`boundaries/dependencies`)
-fails the lint when a rule is broken.
-
-| From          | May import                                                                  |
-| ------------- | --------------------------------------------------------------------------- |
-| `entries/`    | `app`, `marketing` and all shared folders                                   |
-| `app/`        | features (through their `index.ts` only) and all shared folders             |
-| `features/x`  | its own files, other features through their `index.ts` only, shared folders |
-| `marketing/`  | shared folders                                                              |
-| `components/` | `components`, `hooks`, `lib`, `config`, static folders                      |
-| `hooks/`      | `hooks`, `lib`, `config`, static folders                                    |
-| `lib/`        | `lib`, `config`, static folders                                             |
-| `config/`     | `config`, static folders                                                    |
-| `test/`       | anything                                                                    |
-
-Static folders are `styles`, `locales`, `content` and `types`. Test files
-(`*.test.ts(x)`) may also import from `test/`.
-
-## Conventions
-
-- Import across folders with the `@/` alias (`@/lib/money`), and inside a
-  feature with relative paths.
-- Write components and functions as arrow functions:
-  `export const Button = (props: ButtonProps) => { ... }`.
-- Folders in kebab-case, components and their files in PascalCase, hooks
-  start with `use`, tests end in `.test.ts(x)`.
+Netlify builds the site from `netlify.toml` and publishes a deploy preview for
+every pull request. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+under Site configuration > Environment variables in Netlify.
 
 ## Licence
 
