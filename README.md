@@ -42,6 +42,7 @@ Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-developm
 | `npm run db:status`     | Show the local URLs and keys                               |
 | `npm run db:reset`      | Recreate the local database from the migrations and seed   |
 | `npm run db:test`       | Run the pgTAP database tests in `supabase/tests`           |
+| `npm run db:types`      | Regenerate `src/types/database.types.ts` after a migration |
 | `npm run db:new <name>` | Create a new, empty migration file                         |
 | `npm run db:push`       | Apply new migrations to the hosted project (link it first) |
 

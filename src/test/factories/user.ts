@@ -1,15 +1,9 @@
+import type { Tables } from '@/types/database.types'
 import { createFactory, testUuid } from './factory'
 
-export type Locale = 'en' | 'hr' | 'de'
+export type Locale = 'en' | 'de' | 'hr'
 
-export interface TestUser {
-  id: string
-  email: string
-  display_name: string
-  currency: string
-  locale: Locale
-  created_at: string
-}
+export type TestUser = Tables<'profiles'> & { email: string; locale: Locale }
 
 export const userFactory = createFactory<TestUser>((n) => ({
   id: testUuid(1, n),
@@ -18,4 +12,5 @@ export const userFactory = createFactory<TestUser>((n) => ({
   currency: 'EUR',
   locale: 'en',
   created_at: '2026-01-01T09:00:00.000Z',
+  updated_at: '2026-01-01T09:00:00.000Z',
 }))

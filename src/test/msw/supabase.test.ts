@@ -104,6 +104,14 @@ describe('supabase rest mock', () => {
     expect(await get('name=like.C*')).toEqual([])
   })
 
+  it('returns only the selected columns', async () => {
+    supabaseDb.seed('accounts', accounts)
+    const response = await fetch(
+      `${supabaseUrl}/rest/v1/accounts?select=name,balance_cents&id=eq.a1`,
+    )
+    expect(await response.json()).toEqual([{ name: 'Checking', balance_cents: 1200 }])
+  })
+
   it('orders, limits and offsets rows', async () => {
     supabaseDb.seed('accounts', accounts)
     const response = await fetch(

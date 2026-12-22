@@ -24,9 +24,11 @@
     "db:reset": "supabase db reset",
     "db:new": "supabase migration new",
     "db:push": "supabase db push",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --schema public > src/types/database.types.ts && prettier --write src/types/database.types.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "4.6.7"
@@ -71,7 +73,7 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js}": [
-      "eslint --fix --max-warnings 0",
+      "eslint --fix --max-warnings 0 --no-warn-ignored",
       "prettier --write"
     ],
     "*.{json,md,css,html,yml,yaml}": "prettier --write"

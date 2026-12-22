@@ -34,7 +34,6 @@ const assertValid = (transaction: TestTransaction) => {
       `amount_cents must be a positive whole number of cents, got ${String(transaction.amount_cents)}`,
     )
   }
-
   return transaction
 }
 

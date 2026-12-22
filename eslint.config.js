@@ -8,13 +8,10 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-// Layers inside src/. Code flows one way: shared building blocks
-// (components, hooks, lib, config) -> features -> app and marketing -> entries.
-// See src/README.md for the rules in plain words.
 const shared = ['component', 'hook', 'lib', 'config', 'static']
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'coverage', 'src/types/database.types.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -33,7 +30,6 @@ export default defineConfig([
       },
     },
     rules: {
-      // Components and functions are arrow functions: const Thing = () => {}
       'func-style': ['error', 'expression'],
       'prefer-arrow-callback': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
@@ -78,7 +74,6 @@ export default defineConfig([
               allow: { to: { element: { types: shared } } },
             },
             {
-              // Another feature is only reachable through its public index.ts.
               from: { element: { types: ['app', 'feature'] } },
               allow: { to: { element: { type: 'feature', fileInternalPath: 'index.ts' } } },
             },
@@ -116,14 +111,12 @@ export default defineConfig([
     },
   },
   {
-    // Test helpers and tests are never hot-reloaded.
     files: ['src/test/**', 'src/**/*.test.{ts,tsx}'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },
   },
   {
-    // Playwright fixtures call use(), which is not React's use() hook.
     files: ['e2e/**/*.ts'],
     rules: {
       'react-hooks/rules-of-hooks': 'off',
