@@ -1,7 +1,8 @@
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { describe, it, expect } from 'vitest'
 
-import { render, screen } from './render'
+import { createTestQueryClient, render, screen } from './render'
 
 const Counter = () => {
   const [count, setCount] = useState(0)
@@ -59,5 +60,47 @@ describe('render', () => {
     document.body.append(container)
     render(<p>Inside</p>, { container })
     expect(container).toHaveTextContent('Inside')
+  })
+
+  it('provides a fresh query client to every test', async () => {
+    const Currency = () => {
+      const { data } = useQuery({ queryKey: ['currency'], queryFn: () => Promise.resolve('EUR') })
+      return <p>{data ?? 'Loading'}</p>
+    }
+
+    const { queryClient } = render(<Currency />)
+    expect(await screen.findByText('EUR')).toBeInTheDocument()
+    expect(queryClient.getQueryData(['currency'])).toBe('EUR')
+  })
+
+  it('does not retry failed queries, so failures show at once', async () => {
+    let calls = 0
+    const Failing = () => {
+      const { isError } = useQuery({
+        queryKey: ['failing'],
+        queryFn: () => {
+          calls += 1
+          return Promise.reject(new Error('offline'))
+        },
+      })
+
+      return <p>{isError ? 'Failed' : 'Loading'}</p>
+    }
+
+    render(<Failing />)
+
+    expect(await screen.findByText('Failed')).toBeInTheDocument()
+    expect(calls).toBe(1)
+  })
+
+  it('accepts a query client prepared by the test', () => {
+    const queryClient = createTestQueryClient()
+    queryClient.setQueryData(['currency'], 'HRK')
+    const Cached = () => (
+      <p>{useQuery({ queryKey: ['currency'], enabled: false }).data as string}</p>
+    )
+
+    render(<Cached />, { queryClient })
+    expect(screen.getByText('HRK')).toBeInTheDocument()
   })
 })

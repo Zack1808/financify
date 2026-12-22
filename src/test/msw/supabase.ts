@@ -160,6 +160,14 @@ const matchesFilters = (url: URL) => {
     })
 }
 
+const applySelect = (rows: Row[], url: URL): Row[] => {
+  const select = url.searchParams.get('select')
+  if (!select || select.includes('*') || select.includes('(')) return rows
+
+  const columns = select.split(',').map((column) => column.trim())
+  return rows.map((row) => Object.fromEntries(columns.map((column) => [column, row[column]])))
+}
+
 const applyOrderAndLimit = (rows: Row[], url: URL): Row[] => {
   const order = url.searchParams.get('order')
   let result = [...rows]
@@ -225,7 +233,7 @@ const restHandlers = [
   http.get(`${restUrl}/:table`, ({ request, params }) => {
     const url = new URL(request.url)
     const rows = supabaseDb.all(tableName(params)).filter(matchesFilters(url))
-    return rowsResponse(request, applyOrderAndLimit(rows, url), 200)
+    return rowsResponse(request, applySelect(applyOrderAndLimit(rows, url), url), 200)
   }),
 
   http.post(`${restUrl}/:table`, async ({ request, params }) => {

@@ -29,12 +29,39 @@ The first time you run the end-to-end tests, install the browser with
 | `npm run test:e2e`      | Run the end-to-end and accessibility tests with Playwright |
 | `npm run test:coverage` | Run the unit tests with a coverage report                  |
 
+## Database
+
+The database schema lives in `supabase/migrations` as SQL files. Run a local
+Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-development)
+(installed as a dev dependency; it needs Docker Desktop running):
+
+| Script                  | What it does                                               |
+| ----------------------- | ---------------------------------------------------------- |
+| `npm run db:start`      | Start local Supabase (API on port 54321, Studio on 54323)  |
+| `npm run db:stop`       | Stop it                                                    |
+| `npm run db:status`     | Show the local URLs and keys                               |
+| `npm run db:reset`      | Recreate the local database from the migrations and seed   |
+| `npm run db:test`       | Run the pgTAP database tests in `supabase/tests`           |
+| `npm run db:types`      | Regenerate `src/types/database.types.ts` after a migration |
+| `npm run db:new <name>` | Create a new, empty migration file                         |
+| `npm run db:push`       | Apply new migrations to the hosted project (link it first) |
+
+To push migrations to your hosted project, link it once with
+`npx supabase login` and `npx supabase link --project-ref <your-project-ref>`.
+
 ## Continuous integration
 
-Every pull request and every push to `main` and `develop` runs lint, type check, unit tests
-with coverage and the production build (`.github/workflows/ci.yml`). When Netlify finishes a deploy, the Playwright and accessibility tests run against it (`.github/workflows/e2e.yml`). To run them locally against any URL, set `PLAYWRIGHT_BASE_URL`
+Every pull request and every push to `main` runs:
 
-`main` is protected: changes arrive only through pull requests with passing checks. The one-time GitHub setup is in [docs/branch-protection.md](docs/branch-protection.md).
+- lint, type check, unit tests with coverage and the production build (`ci.yml`)
+- the migrations on a fresh local database, a SQL lint and type pgTAP tests (`db.yml`)
+- the Playwright and accessibility tests against the Netlify deploy, once Netlify has finished it (`e2e.yml`)
+
+Locally, `npm run test:e2e` builds and serves the app itself. Only if you want to test a site that is already online, such as a deploy preview, set `PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not belong in `.env`
+
+`main` is protected: changes arrive only through pull requests with passing
+checks. The one-time GitHub setup is in
+[docs/branch-protection.md](docs/branch-protection.md).
 
 ## Deployment
 
