@@ -23,7 +23,8 @@
     "db:status": "supabase status",
     "db:reset": "supabase db reset",
     "db:new": "supabase migration new",
-    "db:push": "supabase db push"
+    "db:push": "supabase db push",
+    "db:test": "supabase test db"
   },
   "dependencies": {
     "react": "^19.3.1",
