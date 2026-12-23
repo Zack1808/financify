@@ -57,7 +57,7 @@ Every pull request and every push to `main` runs:
 - the migrations on a fresh local database, a SQL lint and type pgTAP tests (`db.yml`)
 - the Playwright and accessibility tests against the Netlify deploy, once Netlify has finished it (`e2e.yml`)
 
-Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database function, so the free Supabase project is never paused for inactivity.
+Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database function, so the free Supabase project is never paused for inactivity. It needs two repository secrets, described in [docs/github-secrets.md](docs/github-secrets.md)
 
 Locally, `npm run test:e2e` builds and serves the app itself. Only if you want to test a site that is already online, such as a deploy preview, set `PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not belong in `.env`
 
