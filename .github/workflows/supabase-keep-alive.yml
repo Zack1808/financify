@@ -20,3 +20,27 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: bash scripts/keep-alive.sh
+      - name: Explain the failure
+        if: failure()
+        run: |
+          {
+            echo "## Supabase keep-alive failed"
+            echo
+            echo "- Check that the SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY secrets are set (docs/github-secrets.md)."
+            echo "- Check in the Supabase dashboard wether the project is paused, and restore it if so."
+            echo "- Run this workflow again by hand once fixed: Actions > Supabase keep-alive > Run workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  stay-enabled:
+    name: Keep the schedule enabled
+    if: always()
+    needs: keep-alive
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${{ github.repository }}/actions/workflows/supabase-keep-alive.yml/enable"
