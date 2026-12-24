@@ -87,6 +87,11 @@ deploy > Branches and deploy contexts > Branch deploys, every push to
 `develop` gets its own deploy too, and `e2e.yml` tests it like a preview. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
 under Site configuration > Environment variables in Netlify.
 
+Security headers (Content-Security-Policy, HSTS and others) are set in
+`netlify.toml`. `vite preview` serves the same ones, so a page that breaks
+under the policy shows up locally before it is deployed. A new third-party
+script, font or API needs its origin added to the policy there.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE).

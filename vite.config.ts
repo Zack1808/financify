@@ -1,8 +1,12 @@
 /// <reference types="vitest/config" />
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { siteWideHeaders } from './tooling/netlify-headers.ts'
+
+const netlifyToml = readFileSync(new URL('./netlify.toml', import.meta.url), 'utf-8')
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,9 +16,12 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  preview: {
+    headers: siteWideHeaders(netlifyToml),
+  },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'tooling/**/*.test.ts'],
     setupFiles: ['./src/test/setup.ts'],
     restoreMocks: true,
     env: {
