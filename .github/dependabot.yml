@@ -8,10 +8,13 @@ updates:
       day: monday
       time: '06:00'
       timezone: Europe/Zagreb
-    open-pull-request-limit: 5
+    open-pull-requests-limit: 5
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         update-types: [minor, patch]

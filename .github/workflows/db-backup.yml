@@ -27,7 +27,16 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install age
-        run: sudo apt-get update && sudo apt-get install --yes age
+        env:
+          AGE_VERSION: v1.4.0
+          AGE_SHA256: 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd
+        run: |
+          archive="age-${AGE_VERSION}-linux-amd64.tar.gz"
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/FiloSottile/age/releases/download/${AGE_VERSION}/${archive}"
+          echo "${AGE_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          tar --extract --gzip --file "$RUNNER_TEMP/$archive" --directory "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/age" >> "$GITHUB_PATH"
 
       - name: Dump the database
         env:
