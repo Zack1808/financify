@@ -35,16 +35,20 @@ The database schema lives in `supabase/migrations` as SQL files. Run a local
 Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-development)
 (installed as a dev dependency; it needs Docker Desktop running):
 
-| Script                  | What it does                                               |
-| ----------------------- | ---------------------------------------------------------- |
-| `npm run db:start`      | Start local Supabase (API on port 54321, Studio on 54323)  |
-| `npm run db:stop`       | Stop it                                                    |
-| `npm run db:status`     | Show the local URLs and keys                               |
-| `npm run db:reset`      | Recreate the local database from the migrations and seed   |
-| `npm run db:test`       | Run the pgTAP database tests in `supabase/tests`           |
-| `npm run db:types`      | Regenerate `src/types/database.types.ts` after a migration |
-| `npm run db:new <name>` | Create a new, empty migration file                         |
-| `npm run db:push`       | Apply new migrations to the hosted project (link it first) |
+| Local                   | Hosted                         | What it does                                       |
+| ----------------------- | ------------------------------ | -------------------------------------------------- |
+| `npm run db:start`      |                                | Start local Supabase (API 54321, Studio 54323)     |
+| `npm run db:stop`       |                                | Stop it                                            |
+| `npm run db:status`     |                                | Show the local URLs and keys                       |
+| `npm run db:reset`      |                                | Recreate the database from the migrations and seed |
+| `npm run db:new <name>` |                                | Create a new, empty migration file                 |
+| `npm run db:migrations` | `npm run db:migrations:remote` | List the migrations and which are applied          |
+| `npm run db:push`       | `npm run db:push:remote`       | Apply new migrations                               |
+| `npm run db:lint`       | `npm run db:lint:remote`       | Check the SQL functions for problems               |
+| `npm run db:test`       | `npm run db:test:remote`       | Run the pgTAP tests in `supabase/tests`            |
+| `npm run db:types`      | `npm run db:types:remote`      | Regenerate `src/types/database.types.ts`           |
+
+`db:reset` has no hosted version on purpose: it would delete all data.
 
 New tables, sequences and functions in `public` start with no access for the
 `anon` and `authenticated` roles. Each migration grants exactly what a role
