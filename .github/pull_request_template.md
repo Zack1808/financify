@@ -4,20 +4,20 @@
 
 ## How to check it
 
-<!-- Steps to try it, or screenshots for UI changes (desktop and mobile) -->
+<!-- Steps to try it, or screenshots for UI changes (desktop and mobile). -->
 
 ## Checklist
 
 - [ ] The title follows Conventional Commits, for example `feat(budgets): add envelope rollover`
 - [ ] Each plan step is one commit, and tests ship in the same commit as the code
-- [ ] Lint, type chek, unit tests and build pass locally
+- [ ] Lint, type check, unit tests and build pass locally
 - [ ] Components and functions are arrow functions
 
 ### Accessibility
 
 - [ ] Works with the keyboard alone, with a visible focus ring
 - [ ] Every input has a label, and errors are announced
-- [ ] Text contrast is at least 4.5:1 and targets are at least 24x24 px
+- [ ] Text contrast is at least 4.5:1 and targets are at least 24×24 px
 - [ ] New components assert `toHaveNoViolations()`, new screens call `expectNoA11yViolations()`
 
 ### Translations
@@ -28,6 +28,6 @@
 
 ### Security and privacy
 
-- [ ] No secrets, keys or `.env` values commited
+- [ ] No secrets, keys or `.env` values committed
 - [ ] New tables have RLS policies and pgTAP tests
-- [ ] No SQL or filters build from user input
+- [ ] No SQL or filters built from user input

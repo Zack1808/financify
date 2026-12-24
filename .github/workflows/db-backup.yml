@@ -1,0 +1,68 @@
+name: Database backup
+
+on:
+  schedule:
+    - cron: '41 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up the database
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install age
+        env:
+          AGE_VERSION: v1.4.0
+          AGE_SHA256: 63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd
+        run: |
+          archive="age-${AGE_VERSION}-linux-amd64.tar.gz"
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/$archive" \
+            "https://github.com/FiloSottile/age/releases/download/${AGE_VERSION}/${archive}"
+          echo "${AGE_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          tar --extract --gzip --file "$RUNNER_TEMP/$archive" --directory "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/age" >> "$GITHUB_PATH"
+
+      - name: Dump the database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: bash scripts/db-backup/dump.sh "$RUNNER_TEMP/dump"
+
+      - name: Check the dump restores
+        run: bash scripts/db-backup/verify-restore.sh "$RUNNER_TEMP/dump"
+
+      - name: Encrypt the dump
+        id: encrypt
+        env:
+          BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+        run: |
+          name="financify-db-$(date -u +%Y-%m-%d)"
+          bash scripts/db-backup/encrypt.sh "$RUNNER_TEMP/dump" "$RUNNER_TEMP/$name.tar.gz.age"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the encrypted backup for 90 days
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.encrypt.outputs.name }}
+          path: ${{ runner.temp }}/${{ steps.encrypt.outputs.name }}.tar.gz.age
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Never leave unencrypted files behind
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/dump"

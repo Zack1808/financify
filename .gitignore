@@ -30,3 +30,7 @@ playwright/.cache
 .env
 .env.*
 !.env.example
+
+# Backups and keys must never be committed
+*.age
+*backup-key*.txt

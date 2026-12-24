@@ -54,12 +54,26 @@ To push migrations to your hosted project, link it once with
 Every pull request and every push to `main` runs:
 
 - lint, type check, unit tests with coverage and the production build (`ci.yml`)
-- the migrations on a fresh local database, a SQL lint and type pgTAP tests (`db.yml`)
-- the Playwright and accessibility tests against the Netlify deploy, once Netlify has finished it (`e2e.yml`)
+- the migrations on a fresh local database, a SQL lint, the pgTAP tests and a
+  check that the generated database types are current (`db.yml`)
+- the Playwright and accessibility tests against the Netlify deploy, once
+  Netlify has finished it (`e2e.yml`)
 
-Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database function, so the free Supabase project is never paused for inactivity. It needs two repository secrets, described in [docs/github-secrets.md](docs/github-secrets.md)
+Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database
+function, so the free Supabase project is never paused for inactivity. It
+needs two repository secrets, described in
+[docs/github-secrets.md](docs/github-secrets.md).
 
-Locally, `npm run test:e2e` builds and serves the app itself. Only if you want to test a site that is already online, such as a deploy preview, set `PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not belong in `.env`
+Every Sunday, `db-backup.yml` dumps the database, checks that the dump
+restores into an empty database with the same row counts, encrypts it with
+age and keeps it for 90 days as a workflow artifact. Nothing unencrypted is uploaded
+or committed. How to restore a backup is in
+[docs/database-backups.md](docs/database-backups.md).
+
+Locally, `npm run test:e2e` builds and serves the app itself. Only if you want
+to test a site that is already online, such as a deploy preview, set
+`PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not
+belong in `.env`.
 
 `main` is protected: changes arrive only through pull requests with passing
 checks. The one-time GitHub setup is in
