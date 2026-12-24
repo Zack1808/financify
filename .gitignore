@@ -10,6 +10,11 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
+test-results
+playwright-report
+blob-report
+playwright/.cache
 *.local
 
 # Editor directories and files
@@ -23,3 +28,9 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.env.*
+!.env.example
+
+# Backups and keys must never be committed
+*.age
+*backup-key*.txt
