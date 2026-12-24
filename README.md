@@ -51,7 +51,7 @@ To push migrations to your hosted project, link it once with
 
 ## Continuous integration
 
-Every pull request and every push to `main` runs:
+Every pull request and every push to `develop` or `main` runs:
 
 - lint, type check, unit tests with coverage and the production build (`ci.yml`)
 - the migrations on a fresh local database, a SQL lint, the pgTAP tests and a
@@ -82,7 +82,10 @@ checks. The one-time GitHub setup is in
 ## Deployment
 
 Netlify builds the site from `netlify.toml` and publishes a deploy preview for
-every pull request. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+every pull request. With `develop` added under Site configuration > Build &
+depoly > Branches and deploy contexts > Branch deploys, every push to
+`develop` gets its own deploy too, and `e2e.yml` tests it like a preview. Set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_PUBLISHABLE_KEY`
 under Site configuration > Environment variables in Netlify.
 
 ## Licence
