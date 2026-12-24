@@ -23,7 +23,7 @@
 ### Translations
 
 - [ ] No hard-coded user-facing text
-- [ ] New strings added in English, German and Croatian (German and Croatian to be checked by Jean)
+- [ ] New strings added in English, German and Croatian (German and Croatian checked by a fluent speaker)
 - [ ] Dates, numbers and money use the Intl formatters
 
 ### Security and privacy

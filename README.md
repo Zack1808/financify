@@ -1,17 +1,17 @@
 # Financify
 
-A free, manual-first web app that helps you track your finances and learn
+A free, manual-first web app for tracking personal finances and learning
 financial responsibility. Built with React, TypeScript and Supabase.
 
 ## Getting started
 
 ```sh
 npm install
-cp .env.example .env   # then fill in your Supabase URL and publishable key
+cp .env.example .env   # then fill in the Supabase URL and publishable key
 npm run dev
 ```
 
-The first time you run the end-to-end tests, install the browser with
+Before the first end-to-end run, install the browser with
 `npx playwright install chromium`.
 
 ## Scripts
@@ -46,8 +46,8 @@ Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-developm
 | `npm run db:new <name>` | Create a new, empty migration file                         |
 | `npm run db:push`       | Apply new migrations to the hosted project (link it first) |
 
-To push migrations to your hosted project, link it once with
-`npx supabase login` and `npx supabase link --project-ref <your-project-ref>`.
+Pushing migrations to the hosted project needs a one-time link:
+`npx supabase login`, then `npx supabase link --project-ref <project-ref>`.
 
 ## Continuous integration
 
@@ -70,9 +70,9 @@ age and keeps it for 90 days as a workflow artifact. Nothing unencrypted is uplo
 or committed. How to restore a backup is in
 [docs/database-backups.md](docs/database-backups.md).
 
-Locally, `npm run test:e2e` builds and serves the app itself. Only if you want
-to test a site that is already online, such as a deploy preview, set
-`PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not
+Locally, `npm run test:e2e` builds and serves the app itself. To test a site that is
+already online instead, such as a deploy preview, set `PLAYWRIGHT_BASE_URL` in
+that terminal first. It is optional and does not
 belong in `.env`.
 
 `main` is protected: changes arrive only through pull requests with passing
@@ -83,9 +83,8 @@ checks. The one-time GitHub setup is in
 
 Netlify builds the site from `netlify.toml` and publishes a deploy preview for
 every pull request. With `develop` added under Site configuration > Build &
-depoly > Branches and deploy contexts > Branch deploys, every push to
-`develop` gets its own deploy too, and `e2e.yml` tests it like a preview. Set `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_PUBLISHABLE_KEY`
+deploy > Branches and deploy contexts > Branch deploys, every push to
+`develop` gets its own deploy too, and `e2e.yml` tests it like a preview. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
 under Site configuration > Environment variables in Netlify.
 
 ## Licence

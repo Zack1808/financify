@@ -1,15 +1,15 @@
 # Branch protection checklist
 
-`main` only changes through pull requests whose checks pass. Github does not
-read this from the repo, so set it up once by hand in the repository settings,
-and come back to step 4 whenever a new workflow lands
+`main` only changes through pull requests whose checks pass. GitHub does not
+read this from the repo, so it is set up once by hand in the repository
+settings, and step 4 is revisited whenever a new workflow lands.
 
 ## 1. Merge settings
 
 Settings > General > Pull Requests:
 
 - [ ] Allow squash merging only (untick merge commits and rebase merging)
-- [ ] Default commit message: pull request title
+- [ ] Default commit message: pull request title (it already follows Conventional Commits)
 - [ ] Automatically delete head branches
 
 ## 2. Create a ruleset for `main`
@@ -18,7 +18,7 @@ Settings > Rules > Rulesets > New ruleset > New branch ruleset:
 
 - [ ] Name: `main`
 - [ ] Enforcement status: Active
-- [ ] Bypass list: empty
+- [ ] Bypass list: empty, so the rules apply to the repo owner too
 - [ ] Target branches: Add target > Include default branch
 
 ## 3. Rules to turn on
@@ -27,7 +27,7 @@ Settings > Rules > Rulesets > New ruleset > New branch ruleset:
 - [ ] Block force pushes
 - [ ] Require linear history
 - [ ] Require a pull request before merging
-  - Required approvals: 0
+  - Required approvals: 0 (GitHub does not allow approving one's own pull request)
   - [ ] Require conversation resolution before merging
 - [ ] Require status checks to pass
   - [ ] Require branches to be up to date before merging
@@ -62,5 +62,5 @@ Settings > Advanced Security (Code security on some accounts):
 
 ## Check that it works
 
-- [ ] `git push origin main` from your machine is rejected
+- [ ] A direct `git push origin main` is rejected
 - [ ] A pull request with a failing check cannot be merged
