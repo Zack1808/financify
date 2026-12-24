@@ -67,7 +67,8 @@ needs two repository secrets, described in
 Every Sunday, `db-backup.yml` dumps the database, checks that the dump
 restores into an empty database with the same row counts, encrypts it with
 age and keeps it for 90 days as a workflow artifact. Nothing unencrypted is uploaded
-or committed.
+or committed. How to restore a backup is in
+[docs/database-backups.md](docs/database-backups.md).
 
 Locally, `npm run test:e2e` builds and serves the app itself. Only if you want
 to test a site that is already online, such as a deploy preview, set
