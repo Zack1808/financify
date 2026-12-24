@@ -46,6 +46,10 @@ Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-developm
 | `npm run db:new <name>` | Create a new, empty migration file                         |
 | `npm run db:push`       | Apply new migrations to the hosted project (link it first) |
 
+New tables, sequences and functions in `public` start with no access for the
+`anon` and `authenticated` roles. Each migration grants exactly what a role
+needs, next to the Row Level Security policies that go with it.
+
 Pushing migrations to the hosted project needs a one-time link:
 `npx supabase login`, then `npx supabase link --project-ref <project-ref>`.
 
