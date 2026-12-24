@@ -1,0 +1,41 @@
+name: Database
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: db-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: Database
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_TELEMENTRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Start local database and apply migrations
+        run: npx supabase db start
+      - name: Lint SQL functions
+        run: npx supabase db lint --schema public --fail-on warning
+      - name: Run pgTAP tests
+        run: npm run db:test
+      - name: Check the generated database types are up to date
+        run: |
+          npm run db:types
+          git diff --exit-code src/types/database.types.ts || {
+            echo "::error::src/types/database.types.ts is out of date. Run npm run db:types and commit it."
+            exit 1
+          }
