@@ -1,7 +1,7 @@
 set -euo pipefail
 
 : "${SUPABASE_DB_URL:?SUPABASE_DB_URL is not set. Add it as a repository secret (docs/github-secrets.md).}"
-out_dir="${1:?Usage: dump.hs <out_dir>}"
+out_dir="${1:?Usage: dump.sh <out-dir>}"
 mkdir -p "$out_dir"
 
 npx supabase db dump --remote="$SUPABASE_DB_URL" --role-only --file "$out_dir/roles.sql"
