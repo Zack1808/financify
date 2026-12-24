@@ -59,6 +59,8 @@ Every pull request and every push to `main` runs:
 
 Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database function, so the free Supabase project is never paused for inactivity. It needs two repository secrets, described in [docs/github-secrets.md](docs/github-secrets.md)
 
+Every Sunday, `db-backup.yml` dumps the database, encrypts it with age and keeps it for 90 days as a workflow artifact. Nothing unencrypted is uploaded or committed.
+
 Locally, `npm run test:e2e` builds and serves the app itself. Only if you want to test a site that is already online, such as a deploy preview, set `PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not belong in `.env`
 
 `main` is protected: changes arrive only through pull requests with passing
