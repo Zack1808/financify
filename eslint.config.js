@@ -8,6 +8,8 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
+import { securityRules } from './tooling/eslint-security.js'
+
 const shared = ['component', 'hook', 'lib', 'config', 'static']
 
 export default defineConfig([
@@ -34,6 +36,9 @@ export default defineConfig([
       'prefer-arrow-callback': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-non-null-assertion': 'off',
+      ...securityRules,
+      'no-implied-eval': 'off',
+      '@typescript-eslint/no-implied-eval': 'error',
     },
   },
   {
