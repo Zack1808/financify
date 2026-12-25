@@ -66,6 +66,7 @@ Every pull request and every push to `develop` or `main` runs:
   check that the generated database types are current (`db.yml`)
 - the Playwright and accessibility tests against the Netlify deploy, once
   Netlify has finished it (`e2e.yml`)
+- CodeQL and `npm audit --audit-level=high` (`security.yml`, also weekly)
 
 Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database
 function, so the free Supabase project is never paused for inactivity. It
@@ -99,6 +100,11 @@ Security headers (Content-Security-Policy, HSTS and others) are set in
 `netlify.toml`. `vite preview` serves the same ones, so a page that breaks
 under the policy shows up locally before it is deployed. A new third-party
 script, font or API needs its origin added to the policy there.
+
+## Security
+
+How to report a vulnerability, and how the app is protected, is in
+[SECURITY.md](SECURITY.md).
 
 ## Licence
 

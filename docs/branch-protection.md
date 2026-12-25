@@ -63,6 +63,8 @@ Settings > Advanced Security (Code security on some accounts):
       then arrive as pull requests without waiting for the weekly run)
 - [ ] Secret scanning and push protection on (a push containing a key or
       token is refused before it reaches GitHub)
+- [ ] Private vulnerability reporting on (the reporting channel that
+      `SECURITY.md` points to)
 - [ ] Code scanning: leave the default setup off, because `security.yml`
       runs CodeQL itself and the two cannot run side by side
 
