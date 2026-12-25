@@ -39,16 +39,18 @@ A check can only be picked once its workflow has run at least once, and a
 required check that never runs blocks every merge. Add each one when its step
 is merged, not before.
 
-| Check name                   | Workflow           | Plan step | Add |
-| ---------------------------- | ------------------ | --------- | --- |
-| Lint                         | `ci.yml`           | 15        | [ ] |
-| Type check                   | `ci.yml`           | 15        | [ ] |
-| Unit tests                   | `ci.yml`           | 15        | [ ] |
-| Build                        | `ci.yml`           | 15        | [ ] |
-| End-to-end                   | `e2e.yml`          | 17        | [ ] |
-| Database                     | `db.yml`           | 24        | [ ] |
-| Security (CodeQL, npm audit) | security workflows | 39        | [ ] |
-| Lighthouse                   | Lighthouse budget  | 82        | [ ] |
+| Check name                     | Workflow          | Plan step | Add |
+| ------------------------------ | ----------------- | --------- | --- |
+| Lint                           | `ci.yml`          | 15        | [ ] |
+| Type check                     | `ci.yml`          | 15        | [ ] |
+| Unit tests                     | `ci.yml`          | 15        | [ ] |
+| Build                          | `ci.yml`          | 15        | [ ] |
+| End-to-end                     | `e2e.yml`         | 17        | [ ] |
+| Database                       | `db.yml`          | 24        | [ ] |
+| CodeQL (javascript-typescript) | `security.yml`    | 39        | [ ] |
+| CodeQL (actions)               | `security.yml`    | 39        | [ ] |
+| npm audit                      | `security.yml`    | 39        | [ ] |
+| Lighthouse                     | Lighthouse budget | 82        | [ ] |
 
 `End-to-end` runs after Netlify finishes the deploy preview, so it appears on
 the pull request a few minutes after the other checks.
@@ -57,8 +59,12 @@ the pull request a few minutes after the other checks.
 
 Settings > Advanced Security (Code security on some accounts):
 
-- [ ] Dependabot alerts and Dependabot security updates on
-- [ ] Secret scanning and push protection on
+- [ ] Dependabot alerts and Dependabot security updates on (security fixes
+      then arrive as pull requests without waiting for the weekly run)
+- [ ] Secret scanning and push protection on (a push containing a key or
+      token is refused before it reaches GitHub)
+- [ ] Code scanning: leave the default setup off, because `security.yml`
+      runs CodeQL itself and the two cannot run side by side
 
 ## Check that it works
 

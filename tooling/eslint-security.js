@@ -24,12 +24,10 @@ export const securityRules = {
         'Writing raw HTML can run injected code. Create elements or use textContent instead.',
     },
     {
-      // A template literal with ${...} passed straight to a filter method.
       selector: `CallExpression[callee.property.name=${filterMethods}] > TemplateLiteral[expressions.length>0]`,
       message: filterMessage,
     },
     {
-      // The same built with +.
       selector: `CallExpression[callee.property.name=${filterMethods}] > BinaryExpression[operator='+']`,
       message: filterMessage,
     },
