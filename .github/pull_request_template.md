@@ -23,11 +23,17 @@
 ### Translations
 
 - [ ] No hard-coded user-facing text
-- [ ] New strings added in English, German and Croatian (German and Croatian to be checked by Jean)
+- [ ] New strings added in English, German and Croatian (German and Croatian checked by a fluent speaker)
 - [ ] Dates, numbers and money use the Intl formatters
 
 ### Security and privacy
 
-- [ ] No secrets, keys or `.env` values committed
-- [ ] New tables have RLS policies and pgTAP tests
-- [ ] No SQL or filters built from user input
+- [ ] No secrets, keys or `.env` values committed; only the publishable Supabase key is used in the app
+- [ ] User input is validated with Zod, and the database enforces the same limits with constraints
+- [ ] No SQL or filter strings built from user input; search text goes through `src/lib/supabase/filters.ts`
+- [ ] No raw HTML (`dangerouslySetInnerHTML`, `innerHTML`)
+- [ ] New tables have RLS enabled and forced, policies and pgTAP tests; grants are explicit
+- [ ] New `security definer` functions are really needed, pin `search_path` and revoke execute from roles that do not need it
+- [ ] A new third-party script, font, image or API origin is added to the Content-Security-Policy in `netlify.toml`
+- [ ] New dependencies are maintained, widely used and pass `npm audit`
+- [ ] Personal data: nothing new is logged, sent to third parties or kept longer than needed

@@ -1,17 +1,17 @@
 # Financify
 
-A free, manual-first web app that helps you track your finances and learn
+A free, manual-first web app for tracking personal finances and learning
 financial responsibility. Built with React, TypeScript and Supabase.
 
 ## Getting started
 
 ```sh
 npm install
-cp .env.example .env   # then fill in your Supabase URL and publishable key
+cp .env.example .env   # then fill in the Supabase URL and publishable key
 npm run dev
 ```
 
-The first time you run the end-to-end tests, install the browser with
+Before the first end-to-end run, install the browser with
 `npx playwright install chromium`.
 
 ## Scripts
@@ -35,29 +35,38 @@ The database schema lives in `supabase/migrations` as SQL files. Run a local
 Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-development)
 (installed as a dev dependency; it needs Docker Desktop running):
 
-| Script                  | What it does                                               |
-| ----------------------- | ---------------------------------------------------------- |
-| `npm run db:start`      | Start local Supabase (API on port 54321, Studio on 54323)  |
-| `npm run db:stop`       | Stop it                                                    |
-| `npm run db:status`     | Show the local URLs and keys                               |
-| `npm run db:reset`      | Recreate the local database from the migrations and seed   |
-| `npm run db:test`       | Run the pgTAP database tests in `supabase/tests`           |
-| `npm run db:types`      | Regenerate `src/types/database.types.ts` after a migration |
-| `npm run db:new <name>` | Create a new, empty migration file                         |
-| `npm run db:push`       | Apply new migrations to the hosted project (link it first) |
+| Local                   | Hosted                         | What it does                                       |
+| ----------------------- | ------------------------------ | -------------------------------------------------- |
+| `npm run db:start`      |                                | Start local Supabase (API 54321, Studio 54323)     |
+| `npm run db:stop`       |                                | Stop it                                            |
+| `npm run db:status`     |                                | Show the local URLs and keys                       |
+| `npm run db:reset`      |                                | Recreate the database from the migrations and seed |
+| `npm run db:new <name>` |                                | Create a new, empty migration file                 |
+| `npm run db:migrations` | `npm run db:migrations:remote` | List the migrations and which are applied          |
+| `npm run db:push`       | `npm run db:push:remote`       | Apply new migrations                               |
+| `npm run db:lint`       | `npm run db:lint:remote`       | Check the SQL functions for problems               |
+| `npm run db:test`       | `npm run db:test:remote`       | Run the pgTAP tests in `supabase/tests`            |
+| `npm run db:types`      | `npm run db:types:remote`      | Regenerate `src/types/database.types.ts`           |
 
-To push migrations to your hosted project, link it once with
-`npx supabase login` and `npx supabase link --project-ref <your-project-ref>`.
+`db:reset` has no hosted version on purpose: it would delete all data.
+
+New tables, sequences and functions in `public` start with no access for the
+`anon` and `authenticated` roles. Each migration grants exactly what a role
+needs, next to the Row Level Security policies that go with it.
+
+Pushing migrations to the hosted project needs a one-time link:
+`npx supabase login`, then `npx supabase link --project-ref <project-ref>`.
 
 ## Continuous integration
 
-Every pull request and every push to `main` runs:
+Every pull request and every push to `develop` or `main` runs:
 
 - lint, type check, unit tests with coverage and the production build (`ci.yml`)
 - the migrations on a fresh local database, a SQL lint, the pgTAP tests and a
   check that the generated database types are current (`db.yml`)
 - the Playwright and accessibility tests against the Netlify deploy, once
   Netlify has finished it (`e2e.yml`)
+- CodeQL and `npm audit --audit-level=high` (`security.yml`, also weekly)
 
 Once a day, `supabase-keep-alive.yml` calls the `keep_alive()` database
 function, so the free Supabase project is never paused for inactivity. It
@@ -70,9 +79,9 @@ age and keeps it for 90 days as a workflow artifact. Nothing unencrypted is uplo
 or committed. How to restore a backup is in
 [docs/database-backups.md](docs/database-backups.md).
 
-Locally, `npm run test:e2e` builds and serves the app itself. Only if you want
-to test a site that is already online, such as a deploy preview, set
-`PLAYWRIGHT_BASE_URL` in that terminal first. It is optional and does not
+Locally, `npm run test:e2e` builds and serves the app itself. To test a site that is
+already online instead, such as a deploy preview, set `PLAYWRIGHT_BASE_URL` in
+that terminal first. It is optional and does not
 belong in `.env`.
 
 `main` is protected: changes arrive only through pull requests with passing
@@ -82,8 +91,20 @@ checks. The one-time GitHub setup is in
 ## Deployment
 
 Netlify builds the site from `netlify.toml` and publishes a deploy preview for
-every pull request. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
+every pull request. With `develop` added under Site configuration > Build &
+deploy > Branches and deploy contexts > Branch deploys, every push to
+`develop` gets its own deploy too, and `e2e.yml` tests it like a preview. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`
 under Site configuration > Environment variables in Netlify.
+
+Security headers (Content-Security-Policy, HSTS and others) are set in
+`netlify.toml`. `vite preview` serves the same ones, so a page that breaks
+under the policy shows up locally before it is deployed. A new third-party
+script, font or API needs its origin added to the policy there.
+
+## Security
+
+How to report a vulnerability, and how the app is protected, is in
+[SECURITY.md](SECURITY.md).
 
 ## Licence
 
