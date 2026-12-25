@@ -1,6 +1,6 @@
 const filterMethods = '/^(or|filter|not|match|textSearch)$/'
 const filterMessage =
-  'Do not build a Supabase filter string from variables: a value with commas, dots or brackets changes the query. Pass values separately (.eq(), .ilike(), .in()) instead.'
+  'Do not build a Supabase filter string from variables: a value with commas, dots or brackets changes the query. Pass values separately (.eq(), .ilike()) or build the filter with anyOf() from src/lib/supabase/filters.ts.'
 
 /** @type {import('eslint').Linter.RulesRecord} */
 export const securityRules = {
