@@ -2,7 +2,7 @@
 
 The Supabase free plan has no backups of its own, so
 `.github/workflows/db-backup.yml` makes one every Sunday at 02:41 UTC (and
-whenever you run it by hand).
+whenever it is started by hand).
 
 ## What a backup contains
 
@@ -18,10 +18,10 @@ Each run dumps four files from the live database:
 Before anything is stored, the workflow restores the dump into an empty
 database on the runner and checks that every table has the same row count
 (`scripts/db-backup/verify-restore.sh`). A backup that could not be restored
-fails the run, and GitHub emails you.
+fails the run, and GitHub emails the repo owner.
 
 The four files are then packed into one archive, encrypted with
-[age](https://github.com/FiloSottile/age) using your public key, and kept as a
+[age](https://github.com/FiloSottile/age) using the backup public key, and kept as a
 workflow artifact for 90 days, so the last 12 or so weeks are always
 available. The unencrypted files are deleted on the runner. Nothing is ever
 committed: the repo is public, and even the artifacts of a public repo can be
@@ -33,8 +33,8 @@ are uploaded.
 - **Public key** (`age1...`): the `BACKUP_AGE_RECIPIENT` repository secret. It
   can only encrypt.
 - **Private key** (the file from `age-keygen`, starting with
-  `AGE-SECRET-KEY-`): only with you, in your password manager or another safe
-  place outside the repo and outside OneDrive. It is the only way to open a
+  `AGE-SECRET-KEY-`): only with the maintainer, in a password manager or another
+  safe place outside the repo and outside any synced folder. It is the only way to open a
   backup. If it is lost, every existing backup is lost with it; create a new
   key pair, update the secret, and the next run is readable again.
 
@@ -42,9 +42,9 @@ Setting both up is described in [github-secrets.md](github-secrets.md).
 
 ## Restore step by step
 
-You need `age` (Windows: `winget install FiloSottile.age`), `psql` (it comes
-with PostgreSQL; Windows: `winget install PostgreSQL.PostgreSQL`) and your
-private key file. The commands are for PowerShell; Git Bash works the same.
+A restore needs `age` (Windows: `winget install FiloSottile.age`), `psql` (it
+comes with PostgreSQL; Windows: `winget install PostgreSQL.PostgreSQL`) and
+the private key file. The commands are for PowerShell; Git Bash works the same.
 
 ### 1. Download a backup
 
@@ -61,7 +61,7 @@ tar -xzf backup.tar.gz -C backup
 ```
 
 `backup` now holds the four files. They contain everyone's data in plain
-text: delete them when you are done.
+text: delete them once the restore is done.
 
 ### 3. Restore into a database
 
@@ -92,13 +92,13 @@ The numbers must match `backup/row-counts.txt`.
 
 ### 5. Switch the app over
 
-Update `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in your
+Update `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the local
 `.env`, in Netlify and in the GitHub secrets (with `SUPABASE_DB_URL`) to the
 new project's values, link the CLI to it
 (`npx supabase link --project-ref <new-ref>`), and redeploy. Users sign in
 with their old passwords, since the accounts were restored with the data.
 
-## Test a restore yourself
+## Practise a restore
 
-Once in a while, practise steps 1 to 4 against a scratch project, so the day
-you need it is not the first time.
+Steps 1 to 4 are worth practising against a scratch project once in a while,
+so the day a restore is needed is not the first time.
