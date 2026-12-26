@@ -10,6 +10,8 @@ updates:
       time: '06:00'
       timezone: Europe/Zagreb
     open-pull-requests-limit: 5
+    cooldown:
+      default-days: 3
     commit-message:
       prefix: chore
       include: scope

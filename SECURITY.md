@@ -52,6 +52,8 @@ change or delete other people's data.
   `netlify.toml` and checked by an end-to-end test.
 - CodeQL and `npm audit` run on every pull request and weekly; Dependabot
   keeps dependencies current.
+- npm installs only versions that have been public for 3 days and never runs
+  package install scripts (`.npmrc`); Dependabot waits the same 3 days.
 - Only the publishable Supabase key ever reaches the browser or CI. The
   secret key is never stored in the repo, a workflow or the site.
 - Database backups are encrypted before they leave the CI runner; only the

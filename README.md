@@ -5,8 +5,12 @@ financial responsibility. Built with React, TypeScript and Supabase.
 
 ## Getting started
 
+Node 22 and npm 11.10 or newer (`npm install -g npm@11`; Node 22 ships with
+npm 10, which ignores the supply-chain settings in `.npmrc`).
+
 ```sh
 npm install
+npm run prepare        # once per clone: sets up the Git hooks
 cp .env.example .env   # then fill in the Supabase URL and publishable key
 npm run dev
 ```
@@ -35,6 +39,9 @@ The database schema lives in `supabase/migrations` as SQL files. Run a local
 Supabase with the [Supabase CLI](https://supabase.com/docs/guides/local-development)
 (installed as a dev dependency; it needs Docker Desktop running):
 
+Every database script works on the local Supabase. Scripts ending in
+`:remote` do the same on the hosted project.
+
 | Local                   | Hosted                         | What it does                                       |
 | ----------------------- | ------------------------------ | -------------------------------------------------- |
 | `npm run db:start`      |                                | Start local Supabase (API 54321, Studio 54323)     |
@@ -54,7 +61,7 @@ New tables, sequences and functions in `public` start with no access for the
 `anon` and `authenticated` roles. Each migration grants exactly what a role
 needs, next to the Row Level Security policies that go with it.
 
-Pushing migrations to the hosted project needs a one-time link:
+The `:remote` scripts need a one-time link to the hosted project:
 `npx supabase login`, then `npx supabase link --project-ref <project-ref>`.
 
 ## Continuous integration
