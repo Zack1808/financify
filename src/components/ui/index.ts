@@ -42,3 +42,6 @@ export {
   type SkeletonProps,
   type SpinnerProps,
 } from './feedback'
+export { useAnnounce, type Announce, type Politeness } from './announcerContext'
+export { LiveAnnouncerProvider } from './LiveAnnouncer'
+export { VisuallyHidden, type VisuallyHiddenProps } from './VisuallyHidden'

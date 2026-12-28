@@ -2,14 +2,16 @@ import { render as rtlRender, type RenderOptions, type RenderResult } from '@tes
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { userEvent, type UserEvent } from '@testing-library/user-event'
 import { StrictMode, type ReactElement, type ReactNode } from 'react'
+import { LiveAnnouncerProvider } from '@/components/ui'
 
 const createAllProviders = (queryClient: QueryClient) => {
   const AllProviders = ({ children }: { children: ReactNode }) => (
     <StrictMode>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        <LiveAnnouncerProvider>{children}</LiveAnnouncerProvider>
+      </QueryClientProvider>
     </StrictMode>
   )
-
   return AllProviders
 }
 
