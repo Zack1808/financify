@@ -33,6 +33,21 @@ Settings > Rules > Rulesets > New ruleset > New branch ruleset:
   - [ ] Require branches to be up to date before merging
   - Add the checks from step 4
 
+## 3b. Create a ruleset for `develop`
+
+`develop` is the pre-release branch: changes collect there and reach `main`
+in one pull request. This ruleset keeps it from being deleted after that
+pull request is merged ("Automatically delete head branches" skips branches
+that a ruleset protects) or rewritten by a force push.
+
+Settings > Rules > Rulesets > New ruleset > New branch ruleset:
+
+- [ ] Name: `develop`
+- [ ] Enforcement status: Active
+- [ ] Target branches: Add target > Include by pattern > `develop`
+- [ ] Restrict deletions
+- [ ] Block force pushes
+
 ## 4. Required status checks
 
 A check can only be picked once its workflow has run at least once, and a

@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light dark;
+
+  /* Text */
+  --fy-ink: light-dark(#0f172a, #f1f5f9);
+  --fy-ink-muted: light-dark(#475569, #94a3b8);
+  --fy-on-primary: light-dark(#ffffff, #022c22);
+  --fy-on-danger: light-dark(#ffffff, #2d0a0a);
+
+  /* Surfaces */
+  --fy-canvas: light-dark(#f8fafc, #0b1220);
+  --fy-surface: light-dark(#ffffff, #111a2b);
+  --fy-surface-sunken: light-dark(#f1f5f9, #0b1220);
+
+  /* Borders: very light for cards, tables and dividers; stronger for buttons,
+     pills and outlines; form controls dark enough for 3:1 on the surface. */
+  --fy-line: light-dark(#edf1f5, #1e293b);
+  --fy-line-strong: light-dark(#cbd5e1, #334155);
+  --fy-control: light-dark(#8291a5, #6b7a90);
+
+  /* Brand and states */
+  --fy-primary: light-dark(#047857, #34d399);
+  --fy-primary-hover: light-dark(#065f46, #6ee7b7);
+  --fy-primary-soft: light-dark(#ecfdf5, #052e25);
+  --fy-success: light-dark(#047857, #34d399);
+  --fy-success-soft: light-dark(#ecfdf5, #052e25);
+  --fy-warning: light-dark(#b45309, #fbbf24);
+  --fy-warning-soft: light-dark(#fffbeb, #2b1d05);
+  --fy-danger: light-dark(#b91c1c, #f87171);
+  --fy-danger-hover: light-dark(#991b1b, #fca5a5);
+  --fy-danger-soft: light-dark(#fef2f2, #2d1215);
+  --fy-focus: light-dark(#047857, #34d399);
+
+  /* Charts */
+  --fy-chart-1: light-dark(#047857, #34d399);
+  --fy-chart-2: light-dark(#34d399, #059669);
+  --fy-chart-3: light-dark(#a7f3d0, #a7f3d0);
+  --fy-chart-4: light-dark(#475569, #94a3b8);
+
+  /* Overlays */
+  --fy-backdrop: light-dark(rgb(15 23 42 / 0.4), rgb(2 6 23 / 0.6));
+  --fy-shadow-color: light-dark(rgb(15 23 42 / 0.12), rgb(2 6 23 / 0.5));
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-ink: var(--fy-ink);
+  --color-ink-muted: var(--fy-ink-muted);
+  --color-on-primary: var(--fy-on-primary);
+  --color-on-danger: var(--fy-on-danger);
+  --color-canvas: var(--fy-canvas);
+  --color-surface: var(--fy-surface);
+  --color-surface-sunken: var(--fy-surface-sunken);
+  --color-line: var(--fy-line);
+  --color-line-strong: var(--fy-line-strong);
+  --color-control: var(--fy-control);
+  --color-primary: var(--fy-primary);
+  --color-primary-hover: var(--fy-primary-hover);
+  --color-primary-soft: var(--fy-primary-soft);
+  --color-success: var(--fy-success);
+  --color-success-soft: var(--fy-success-soft);
+  --color-warning: var(--fy-warning);
+  --color-warning-soft: var(--fy-warning-soft);
+  --color-danger: var(--fy-danger);
+  --color-danger-hover: var(--fy-danger-hover);
+  --color-danger-soft: var(--fy-danger-soft);
+  --color-focus: var(--fy-focus);
+  --color-chart-1: var(--fy-chart-1);
+  --color-chart-2: var(--fy-chart-2);
+  --color-chart-3: var(--fy-chart-3);
+  --color-chart-4: var(--fy-chart-4);
+  --color-backdrop: var(--fy-backdrop);
+}
+
+@theme {
+  /* One corner radius everywhere: 2 px, barely visible. */
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-full: 9999px;
+
+  /* Type: Inter (self-hosted in base.css) with system fallbacks. The scale
+     is Tailwind's (text-xs 12 px to text-3xl 30 px); body text is 16 px. */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Spacing stays Tailwind's 4 px grid (p-1 = 4 px, p-4 = 16 px). */
+
+  /* Elevation: only overlays (menus, dialogs, toasts) cast a shadow. */
+  --shadow-*: initial;
+  --shadow-overlay: 0 8px 24px var(--fy-shadow-color), 0 1px 3px var(--fy-shadow-color);
+
+  /* Motion: short and calm; base.css turns it off for reduced motion. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The focus ring: 2 px in the focus colour, 2 px away from the element. */
+@utility focus-ring {
+  outline: 2px solid var(--fy-focus);
+  outline-offset: 2px;
+}
