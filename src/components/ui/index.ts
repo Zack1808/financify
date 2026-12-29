@@ -45,3 +45,6 @@ export {
 export { useAnnounce, type Announce, type Politeness } from './announcerContext'
 export { LiveAnnouncerProvider } from './LiveAnnouncer'
 export { VisuallyHidden, type VisuallyHiddenProps } from './VisuallyHidden'
+export { Checkbox, type CheckboxProps } from './Checkbox'
+export { RadioGroup, type RadioGroupProps, type RadioOption } from './RadioGroup'
+export { Switch, type SwitchProps } from './Switch'
