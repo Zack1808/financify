@@ -2,6 +2,7 @@ import { renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   edgeIndex,
+  filterOptions,
   isPrintableKey,
   moveIndex,
   optionIndexFromEvent,
@@ -120,5 +121,23 @@ describe('DOM helpers', () => {
     expect(optionIndexFromEvent(inner)).toBe(3)
     expect(optionIndexFromEvent(document.createElement('span'))).toBe(-1)
     expect(optionIndexFromEvent(window)).toBe(-1)
+  })
+})
+
+describe('filterOptions', () => {
+  const list: SelectOption[] = [
+    { value: '1', label: 'Ćevapi', description: 'Grill' },
+    { value: '2', label: 'Rent' },
+  ]
+
+  it('returns evey option for an empty blank query', () => {
+    expect(filterOptions(list, '  ')).toHaveLength(2)
+  })
+
+  it('matches label or description, ignoring case and accents', () => {
+    expect(filterOptions(list, 'cev').map((option) => option.value)).toEqual(['1'])
+    expect(filterOptions(list, 'GRILL').map((option) => option.value)).toEqual(['1'])
+    expect(filterOptions(list, 'ent', 'hr').map((option) => option.value)).toEqual(['2'])
+    expect(filterOptions(list, 'zzz').map((option) => option.value)).toEqual([])
   })
 })

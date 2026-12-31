@@ -80,3 +80,23 @@ export const optionIndexFromEvent = (target: EventTarget): number => {
   const row = target.closest<HTMLElement>('[role="option"]')
   return row?.dataset.index === undefined ? -1 : Number(row.dataset.index)
 }
+
+const fold = (text: string, locale?: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLocaleLowerCase(locale)
+
+export const filterOptions = <T extends string>(
+  options: readonly SelectOption<T>[],
+  query: string,
+  locale?: string,
+): SelectOption<T>[] => {
+  const needle = fold(query.trim(), locale)
+  if (needle === '') return [...options]
+  return options.filter(
+    (option) =>
+      fold(option.label, locale).includes(needle) ||
+      (option.description !== undefined && fold(option.description, locale).includes(needle)),
+  )
+}
