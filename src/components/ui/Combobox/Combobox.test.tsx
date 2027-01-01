@@ -5,7 +5,7 @@ import { axe } from '@/test/axe'
 import { render, screen, waitFor } from '@/test/render'
 
 import { Combobox, ComboboxField } from './Combobox'
-import type { SelectOption } from './listboxUtils'
+import type { SelectOption } from '../Listbox/listboxUtils'
 
 const currencies: SelectOption[] = [
   { value: 'CHF', label: 'CHF', description: 'Swiss franc' },

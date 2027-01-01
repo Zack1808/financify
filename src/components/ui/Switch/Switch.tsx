@@ -2,7 +2,7 @@ import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
 
-import { HelpText } from './Field'
+import { HelpText } from '../Field/Field'
 
 export interface SwitchProps extends Omit<
   ComponentPropsWithRef<'button'>,

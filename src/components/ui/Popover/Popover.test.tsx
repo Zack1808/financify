@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+
 import { axe } from '@/test/axe'
 import { render, screen, waitFor } from '@/test/render'
+
 import { Popover, type PopoverProps } from './Popover'
 
 const Harness = ({

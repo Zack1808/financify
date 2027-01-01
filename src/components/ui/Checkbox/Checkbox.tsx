@@ -8,7 +8,7 @@ import {
 } from 'react'
 
 import { cn } from '@/lib/cn'
-import { FieldError, HelpText } from './Field'
+import { FieldError, HelpText } from '../Field/Field'
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'children'> {
   label: ReactNode

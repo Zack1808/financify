@@ -1,6 +1,8 @@
 import { useId, type ReactNode } from 'react'
+
 import { cn } from '@/lib/cn'
-import { FieldError, HelpText } from './Field'
+
+import { FieldError, HelpText } from '../Field/Field'
 
 export interface RadioOption<T extends string = string> {
   value: T

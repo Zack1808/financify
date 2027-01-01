@@ -1,5 +1,7 @@
 import type { ComponentPropsWithoutRef } from 'react'
+
 import { cn } from '@/lib/cn'
+
 import { optionIndexFromEvent, type SelectOption } from './listboxUtils'
 
 const CheckIcon = () => (

@@ -30,7 +30,7 @@ import {
   type IsoDate,
   type WeekStart,
 } from '@/lib/dates'
-import { iconButtonStyles } from './buttonStyles'
+import { iconButtonStyles } from '../Button/buttonStyles'
 
 export interface CalendarProps {
   value: IsoDate | null

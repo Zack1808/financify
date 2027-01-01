@@ -5,10 +5,12 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react'
+
 import { cn } from '@/lib/cn'
-import { Field } from './Field'
-import { inputStyles } from './inputStyles'
-import { ChevronIcon, Listbox } from './Listbox'
+
+import { Field } from '../Field/Field'
+import { inputStyles } from '../Input/inputStyles'
+import { ChevronIcon, Listbox } from '../Listbox/Listbox'
 import {
   edgeIndex,
   isPrintableKey,
@@ -16,8 +18,8 @@ import {
   scrollOptionIntoView,
   useTypeahead,
   type SelectOption,
-} from './listboxUtils'
-import { Popover } from './Popover'
+} from '../Listbox/listboxUtils'
+import { Popover } from '../Popover/Popover'
 
 const PAGE_STEP = 10
 

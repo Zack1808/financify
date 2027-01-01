@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+
 import { axe } from '@/test/axe'
 import { render, screen, within } from '@/test/render'
-import type { SelectOption } from './listboxUtils'
+
+import type { SelectOption } from '../Listbox/listboxUtils'
+
 import { Select, SelectField } from './Select'
 
 type Account = 'cash' | 'checking' | 'credit' | 'savings' | 'shares'

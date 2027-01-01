@@ -9,7 +9,9 @@ import {
 } from '@floating-ui/react-dom'
 import { useEffect, useRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+
 import { cn } from '@/lib/cn'
+
 import { useSmallScreen } from './useSmallScreen'
 
 export interface PopoverProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {

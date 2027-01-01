@@ -14,8 +14,8 @@ import {
   parseMoney,
   type MinorUnits,
 } from '@/lib/money'
-import { Field } from './Field'
-import { inputStyles } from './inputStyles'
+import { Field } from '../Field/Field'
+import { inputStyles } from '../Input/inputStyles'
 
 export interface MoneyInputProps extends Omit<
   ComponentPropsWithRef<'input'>,

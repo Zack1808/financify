@@ -9,18 +9,18 @@ import {
   type ReactNode,
 } from 'react'
 import { cn } from '@/lib/cn'
-import { useAnnounce } from './announcerContext'
-import { Field } from './Field'
-import { inputStyles } from './inputStyles'
-import { ChevronIcon, Listbox } from './Listbox'
+import { useAnnounce } from '../../a11y/announcerContext'
+import { Field } from '../Field/Field'
+import { inputStyles } from '../Input/inputStyles'
+import { ChevronIcon, Listbox } from '../Listbox/Listbox'
 import {
   edgeIndex,
   filterOptions,
   moveIndex,
   scrollOptionIntoView,
   type SelectOption,
-} from './listboxUtils'
-import { Popover } from './Popover'
+} from '../Listbox/listboxUtils'
+import { Popover } from '../Popover/Popover'
 
 const PAGE_STEP = 10
 

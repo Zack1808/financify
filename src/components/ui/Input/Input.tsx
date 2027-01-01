@@ -1,6 +1,7 @@
 import type { ComponentPropsWithRef } from 'react'
 
 import { cn } from '@/lib/cn'
+
 import { inputStyles } from './inputStyles'
 
 export const Input = ({ className, type = 'text', ...props }: ComponentPropsWithRef<'input'>) => (
