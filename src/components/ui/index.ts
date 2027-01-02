@@ -78,3 +78,10 @@ export {
   type DateRangePreset,
   type PartialDateRange,
 } from './DateRangePicker/dateRangePresets'
+export {
+  CloseIcon,
+  Dialog,
+  dialogBaseStyles,
+  type DialogProps,
+  type DialogSize,
+} from './Dialog/Dialog'
