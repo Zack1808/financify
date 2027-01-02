@@ -136,6 +136,13 @@ describe('Dialog', () => {
     expect(onChange).toHaveBeenLastCalledWith(false)
   })
 
+  it('is centred by default and becomes a bottom sheet on phones', async () => {
+    await openDialog()
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveAttribute('data-placement', 'center')
+    expect(dialog).toHaveClass('m-auto', 'max-sm:mb-0', 'sm:max-w-lg')
+  })
+
   it('uses a custom close label', async () => {
     await openDialog({ closeLabel: 'Schließen' })
     expect(screen.getByRole('button', { name: 'Schließen' })).toBeInTheDocument()

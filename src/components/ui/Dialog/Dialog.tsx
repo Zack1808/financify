@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn'
 import { IconButton } from '../IconButton/IconButton'
 
 export type DialogSize = 'sm' | 'md' | 'lg'
+export type DialogPlacement = 'center' | 'right' | 'left' | 'bottom'
 
 export interface DialogProps extends Omit<
   ComponentPropsWithoutRef<'dialog'>,
@@ -24,6 +25,7 @@ export interface DialogProps extends Omit<
   children?: ReactNode
   footer?: ReactNode
   size?: DialogSize
+  placement?: DialogPlacement
   closeLabel?: string
   closeOnBackdropClick?: boolean
   initialFocusRef?: RefObject<HTMLElement | null>
@@ -32,8 +34,28 @@ export interface DialogProps extends Omit<
 
 const sizes: Record<DialogSize, string> = {
   sm: 'sm:max-w-sm',
-  md: 'md:max-w-lg',
-  lg: 'lg:max-w-2xl',
+  md: 'sm:max-w-lg',
+  lg: 'sm:max-w-2xl',
+}
+
+const slideIn =
+  'motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-standard'
+
+const placements: Record<DialogPlacement, string> = {
+  center:
+    'rounded-xs sm:w-full max-sm:mb-0 max-sm:max-h-[90dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0',
+  right: cn(
+    slideIn,
+    'mr-0 h-dvh max-h-dvh w-full rounded-none border-y-0 border-r-0 sm:max-w-md starting:open:translate-x-full',
+  ),
+  left: cn(
+    slideIn,
+    'ml-0 h-dvh max-h-dvh w-full rounded-none border-y-0 border-l-0 sm:max-w-md starting:open:-translate-x-full',
+  ),
+  bottom: cn(
+    slideIn,
+    'mb-0 max-h-[90dvh] w-full max-w-none rounded-t-xs border-x-0 border-b-0 sm:max-w-2xl sm:border-x starting:open:translate-y-full',
+  ),
 }
 
 export const CloseIcon = () => (
@@ -60,6 +82,7 @@ export const Dialog = ({
   children,
   footer,
   size = 'md',
+  placement = 'center',
   closeLabel = 'Close',
   closeOnBackdropClick = true,
   initialFocusRef,
@@ -72,12 +95,11 @@ export const Dialog = ({
   const descriptionId = useId()
   const openRef = useRef(open)
   const onOpenChangeRef = useRef(onOpenChange)
-  const closeOnBackdropClickRef = useRef(closeOnBackdropClick)
-
+  const closeOnBackdropRef = useRef(closeOnBackdropClick)
   useEffect(() => {
     openRef.current = open
     onOpenChangeRef.current = onOpenChange
-    closeOnBackdropClickRef.current = closeOnBackdropClick
+    closeOnBackdropRef.current = closeOnBackdropClick
   })
 
   useEffect(() => {
@@ -91,7 +113,7 @@ export const Dialog = ({
     initialFocusRef?.current?.focus()
 
     const handleClick = (event: MouseEvent) => {
-      if (event.target === dialog && closeOnBackdropClickRef.current) onOpenChangeRef.current(false)
+      if (event.target === dialog && closeOnBackdropRef.current) onOpenChangeRef.current(false)
     }
     dialog.addEventListener('click', handleClick)
 
@@ -116,16 +138,22 @@ export const Dialog = ({
       onClose={() => {
         if (openRef.current) onOpenChangeRef.current(false)
       }}
+      data-placement={placement}
       className={cn(
         dialogBaseStyles,
-        'rounded-xs sm:w-full',
-        sizes[size],
-        'max-sm:mb-0 max-sm:max-h-[90dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0',
+        placements[placement],
+        placement === 'center' && sizes[size],
         className,
       )}
     >
       {open && (
         <div className={cn('flex min-h-0 flex-1 flex-col', panelClassName)}>
+          {placement === 'bottom' && (
+            <span
+              aria-hidden="true"
+              className="mx-auto mt-2 h-1 w-10 rounded-full bg-line-strong"
+            />
+          )}
           <header className="flex items-start justify-between gap-4 border-b border-line py-3 pr-3 pl-6">
             <h2 id={titleId} className="py-1.5 text-lg font-semibold text-ink">
               {title}

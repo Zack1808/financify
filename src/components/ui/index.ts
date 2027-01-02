@@ -82,6 +82,9 @@ export {
   CloseIcon,
   Dialog,
   dialogBaseStyles,
+  type DialogPlacement,
   type DialogProps,
   type DialogSize,
 } from './Dialog/Dialog'
+export { Drawer, type DrawerProps } from './Drawer/Drawer'
+export { BottomSheet, type BottomSheetProps } from './BottomSheet/BottomSheet'
