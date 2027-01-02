@@ -60,6 +60,13 @@ const pairs: [string, string, number][] = [
   ['focus', 'surface', 3],
   ['focus', 'canvas', 3],
   ['chart-1', 'surface', 3],
+  ['ink', 'selected', 4.5],
+  ['meter', 'track', 3],
+  ['meter', 'surface', 3],
+  ['danger', 'track', 3],
+  ['primary', 'track', 3],
+  ['canvas', 'ink', 4.5],
+  ['accent-inverse', 'ink', 4.5],
 ]
 
 describe('design tokens', () => {

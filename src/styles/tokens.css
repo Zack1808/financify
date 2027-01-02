@@ -31,6 +31,15 @@
   --fy-danger-soft: light-dark(#fef2f2, #2d1215);
   --fy-focus: light-dark(#047857, #34d399);
 
+  /* Neutral selection and meters: selected segments, bar tracks and bar fills
+     stay grey, so emerald is kept for main actions, links and savings. */
+  --fy-selected: light-dark(#e2e8f0, #1e293b);
+  --fy-track: light-dark(#e2e8f0, #1e293b);
+  --fy-meter: light-dark(#64748b, #94a3b8);
+
+  /* Links and actions on ink surfaces, such as toasts. */
+  --fy-accent-inverse: light-dark(#6ee7b7, #047857);
+
   /* Charts */
   --fy-chart-1: light-dark(#047857, #34d399);
   --fy-chart-2: light-dark(#34d399, #059669);
@@ -38,7 +47,7 @@
   --fy-chart-4: light-dark(#475569, #94a3b8);
 
   /* Overlays */
-  --fy-backdrop: light-dark(rgb(15 23 42 / 0.4), rgb(2 6 23 / 0.6));
+  --fy-backdrop: light-dark(rgb(15 23 42 / 0.5), rgb(2 6 23 / 0.6));
   --fy-shadow-color: light-dark(rgb(15 23 42 / 0.12), rgb(2 6 23 / 0.5));
 }
 
@@ -78,6 +87,10 @@
   --color-danger-hover: var(--fy-danger-hover);
   --color-danger-soft: var(--fy-danger-soft);
   --color-focus: var(--fy-focus);
+  --color-selected: var(--fy-selected);
+  --color-track: var(--fy-track);
+  --color-meter: var(--fy-meter);
+  --color-accent-inverse: var(--fy-accent-inverse);
   --color-chart-1: var(--fy-chart-1);
   --color-chart-2: var(--fy-chart-2);
   --color-chart-3: var(--fy-chart-3);
