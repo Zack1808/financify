@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { axe } from '@/test/axe'
 import { render, screen } from '@/test/render'
 
-import { Button } from './Button'
+import { Button } from '../ui'
 import { Container, Grid, PageHeader, Stack } from './layout'
 
 describe('Container', () => {

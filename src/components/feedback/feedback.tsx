@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
-import { Button } from './Button'
+import { Button } from '../ui/Button/Button'
 
 type SpinnerSize = 'sm' | 'md' | 'lg'
 

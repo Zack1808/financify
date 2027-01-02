@@ -6,7 +6,7 @@ import { render, screen } from '@/test/render'
 
 import { useAnnounce } from './announcerContext'
 
-import { Button } from './Button'
+import { Button } from '../ui/Button/Button'
 
 const SaveButton = ({ message = 'Budget saved', assertive = false }) => {
   const announce = useAnnounce()
