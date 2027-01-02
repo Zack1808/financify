@@ -5,8 +5,8 @@ import { axe } from '@/test/axe'
 
 import { render, screen } from '@/test/render'
 
-import { Field } from './Field'
-import { Input } from './Input'
+import { Field } from '../Field/Field'
+import { Input } from '../Input/Input'
 import { TextAreaField, TextField } from './TextField'
 
 describe('TextField', () => {

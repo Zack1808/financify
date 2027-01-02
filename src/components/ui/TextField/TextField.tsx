@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 
-import { Field } from './Field'
-import { Input, Textarea } from './Input'
+import { Field } from '../Field/Field'
+import { Input, Textarea } from '../Input/Input'
 
 interface TextFieldOwnProps {
   label: ReactNode

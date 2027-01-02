@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest'
 import { axe } from '@/test/axe'
 import { render, screen } from '@/test/render'
 
-import { Button } from './Button'
+import { Button } from '../ui/Button/Button'
 import { EmptyState, ErrorBoundary, Skeleton, SkeletonText, Spinner } from './feedback'
 
 describe('Spinner', () => {

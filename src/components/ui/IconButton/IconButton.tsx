@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react'
 
-import { ButtonSpinner } from './Button'
-import { iconButtonStyles, type ButtonSize, type ButtonVariant } from './buttonStyles'
+import { ButtonSpinner } from '../Button/Button'
+import { iconButtonStyles, type ButtonSize, type ButtonVariant } from '../Button/buttonStyles'
 
 export interface IconButtonProps extends Omit<ComponentPropsWithRef<'button'>, 'children'> {
   label: string
